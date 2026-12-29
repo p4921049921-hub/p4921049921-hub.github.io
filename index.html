@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi Chen Huang 黃琦蓁</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Noto+Sans:wght@300;400;500&family=Noto+Sans+TC:wght@300&family=Noto+Serif+TC:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#111;font:400 17px/1.7 "Newsreader","Noto Serif TC",Georgia,"Times New Roman","Noto Serif TC","PingFang TC",serif;}
+a{color:inherit;text-decoration:none}
+header{padding:36px 40px 8px}
+.name{display:block;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-size:25px;font-weight:700;letter-spacing:.06em;-webkit-text-stroke:.7px currentColor;white-space:nowrap;margin-bottom:12px}
+.name span{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:500;-webkit-text-stroke:0;font-size:17px;letter-spacing:.12em;margin-left:6px;position:relative;top:-2px}
+nav{display:flex;gap:28px}
+nav a{font-size:17px;padding:4px 0;color:#888}
+nav a:hover,nav a.on{color:#111}
+main{padding:24px 40px 80px;max-width:1180px;width:100%}
+img{display:block;width:100%;height:auto}
+#main>img,#main>a>img{width:auto;max-width:100%;max-height:calc(100vh - 190px)}
+.years{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:24px;font-size:13px}
+.years+.grid,.years+.list{margin-top:48px}
+.years a{color:#888}
+.years a:hover,.years a.on{color:#111}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:72px;max-width:560px;margin:0 auto}
+.stack{display:grid;gap:28px}
+.grid img{aspect-ratio:4/3;object-fit:cover}
+.about-work{margin:32px 0}
+.about-work div{margin-top:48px}
+.contact{font-size:16px;font-weight:400;margin:2.4em 0 .8em}
+article p.tight{margin-bottom:.3em}
+.post-img{width:100%;height:auto;margin:2em 0}
+.cap{font-size:13px;color:#666;margin-top:10px}
+h1{font-size:18px;font-weight:400;margin-bottom:32px}
+.list a{display:block;padding:18px 0;border-bottom:1px solid #e5e5e5}
+.list a:hover{color:#777}
+article{max-width:34em}
+article p{margin-bottom:1.6em}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:24px;font-size:14px;color:#666}
+@media(max-width:700px){
+header{padding:24px 20px 8px}
+.name{margin-bottom:12px}
+nav{gap:24px}
+main{padding:24px 20px 60px}
+.grid{grid-template-columns:minmax(0,1fr);gap:32px}
+}
+/* desktop only: smaller, centred home photo */
+@media(min-width:701px){
+main:has(.home){max-width:none}
+.home{display:block;margin-top:16px}
+#main>.home>img{max-width:min(400px,100%);max-height:calc(100vh - 290px);margin:0 auto}
+}
+@media(min-width:701px){.name{font-size:29px}}
+/* centred layout */
+header{text-align:center}
+nav,.years{justify-content:center}
+main,main:has(.home){margin-left:auto;margin-right:auto}
+.list,article{margin-left:auto;margin-right:auto}
+.list{max-width:34em;text-align:center}
+article>h1{text-align:left}
+article>.pager{max-width:none}
+.pager{max-width:34em;margin-left:auto;margin-right:auto}
+.cap{text-align:center}
+#main>img{margin-left:auto;margin-right:auto}
+footer{text-align:center;padding:24px 0 48px}footer a{margin:0 8px;color:#7a2a26;display:inline-block;line-height:0;padding:6px}footer.light a svg{width:23px;height:23px}footer.light a{opacity:.55;transition:opacity .2s}footer.light a:hover{opacity:1}footer a:hover{color:#4a1613}
+.homemail{text-align:center;padding:0 0 18px}.homemail a{margin:0 6px;color:#111;display:inline-block;line-height:0;padding:6px}.homemail a:hover{color:#888}
+main:has(.home){padding-bottom:0}
+nav .sep{width:1px;height:16px;background:#ccc;align-self:center}nav a.ni{color:#111;line-height:0;padding:4px 0;margin:0;align-self:center}nav a.ni:hover{color:#888}nav a.ni svg{width:18px;height:18px}nav:has(.sep){gap:20px}
+#fabout a{margin:0 6px;color:#111;display:inline-block;line-height:0;padding:6px}#fabout a:hover{color:#888}#fabout a svg{width:24px;height:24px}
+footer.light{padding-top:20px}
+.flip{position:relative;aspect-ratio:1;width:min(100%,calc(100vh - 190px));margin:0 auto;perspective:1400px}
+.flip .in{position:absolute;inset:0;transition:transform 1.8s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.home:hover .in,.home:focus-visible .in{transform:rotateY(180deg)}
+.flip img{position:absolute;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .home-back{transform:rotateY(180deg)}
+@media(min-width:701px){.flip{width:min(400px,100%,calc(100vh - 290px))}}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
+html{overflow-y:scroll;scrollbar-gutter:stable}
+article p:not(.tight){text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+.about-work{max-width:none;display:block;margin:40px auto}
+.about-work>div+div{margin-top:48px}
+.grid img{border-radius:6px}
+.stack img,.stack video{border-radius:2px}
+.fb{position:relative;margin:24px auto 0;width:100%;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.fb.dual{max-width:900px;aspect-ratio:1065.8/745.5;perspective:2600px}
+.fb.single{max-width:430px;aspect-ratio:532.9/745.5}
+.fb .bk{position:absolute;inset:0;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.fb .leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.fb .leaf.t{transform:rotateY(-180deg)}
+.fb .f,.fb .b,.fb .pg{position:absolute;inset:0;background:#fffdf9;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06)}
+.fb .b{transform:rotateY(180deg)}
+.fb img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.fb .f::after,.fb .b::after{content:"";position:absolute;inset:0;pointer-events:none}
+.fb .f::after{background:linear-gradient(90deg,rgba(0,0,0,.14),transparent 9%)}
+.fb .b::after{background:linear-gradient(270deg,rgba(0,0,0,.14),transparent 9%)}
+.fb .pg{transform-origin:left center;transition:transform .7s cubic-bezier(.4,.1,.2,1),opacity .7s}
+.fb .pg.t{transform:perspective(1600px) rotateY(-100deg);opacity:0;pointer-events:none}
+.fbc{display:flex;justify-content:center;align-items:center;gap:22px;margin:22px 0 0;color:#888;font-size:13px;letter-spacing:.06em}
+.fbc button{all:unset;cursor:pointer;color:#555;font-size:22px;line-height:1;padding:4px 10px}
+.fbc button:disabled{opacity:.25;cursor:default}
+.zhs,.capr span.zhs:first-child{font-size:.88em}
+.stack.vb{margin:56px 0 0}
+.stack.vb+.cap{margin-bottom:72px}
+.stack video{width:100%;display:block;background:#000}
+.capr{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 0;text-align:left;color:#111}
+/* Artwork information emerges underneath the title without shifting the grid. */
+.work-caption{flex:1;min-width:0;padding-right:10px}
+.work-title{display:block;font-size:16px;line-height:1.45;transition:transform .5s cubic-bezier(.2,.65,.2,1)}
+.work-meta{display:block;font-size:12px;line-height:1.5;color:#777;margin-top:4px;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.65,.2,1)}
+@media(hover:hover) and (pointer:fine){
+ .grid .work-title{transform:translateY(9px)}
+ .grid .work-meta{opacity:0;transform:translateY(5px)}
+ .grid a:hover .work-title,.grid a:focus-visible .work-title{transform:translateY(0)}
+ .grid a:hover .work-meta,.grid a:focus-visible .work-meta{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){.work-title,.work-meta{transition:none}}
+/* A discreet page-turn chevron, drifting slightly right on hover. */
+.work-more{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;color:#666}
+.work-chevron{display:block;font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:400;line-height:1;transition:transform .5s cubic-bezier(.2,.65,.2,1)}
+.grid a:hover .work-chevron,.grid a:focus-visible .work-chevron{transform:translateX(6px)}
+@media(prefers-reduced-motion:reduce){.work-chevron{transition:none}}
+/* Homepage social links: red ink tracing each icon on approach. */
+footer.light a{color:#943e35;opacity:1;transition:color .3s ease}
+footer.light a:hover,footer.light a:focus-visible{color:#7a2a26}
+footer.light a svg [pathLength]{stroke-dasharray:1 1;stroke-dashoffset:0}
+footer.light a:hover svg [pathLength],footer.light a:focus-visible svg [pathLength]{animation:social-ink-trace .75s cubic-bezier(.25,.65,.25,1) both}
+@keyframes social-ink-trace{from{stroke-dashoffset:1;opacity:.15}to{stroke-dashoffset:0;opacity:1}}
+@media(prefers-reduced-motion:reduce){footer.light a:hover svg [pathLength],footer.light a:focus-visible svg [pathLength]{animation:none}}
+
+.seg{display:flex;justify-content:center;gap:4px;margin-bottom:22px;font-size:13px}.seg a{padding:6px 16px;border-radius:999px;color:#888}.seg a:hover{color:#111}.seg a.on{background:#f0f0f0;color:#111}
+article.about{max-width:36em}
+article.about>h1,article.about h2.contact{color:#a02e2a;font-size:20px;font-weight:400;letter-spacing:0;text-transform:none;margin:0 0 1em}
+article.about>h1{margin-bottom:1.6em}
+article.about p{hyphens:none;-webkit-hyphens:none;font-size:inherit;line-height:1.75;color:#111;text-align:justify;text-justify:inter-word;margin-bottom:1.2em}
+article.about p.tight{text-align:left;margin-bottom:.5em}
+.contact-box{margin-top:3.4em;padding:0;border:0}
+.contact-box.second{margin-top:2.2em}
+@media(min-width:701px){body{font-size:19px}}
+
+/* Animal Guide: preserve each original scan, position the illustration and
+   three caption lines independently on the same page grid. */
+.fb .ag-aligned{position:absolute;inset:0;background:#fdfcfa;overflow:hidden;pointer-events:none}
+.fb .ag-aligned img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Interior folio: centred, scaled with the page, clear of artwork and captions. */
+.fb .ag-aligned{container-type:inline-size}
+.fb .ag-folio{position:absolute;left:0;right:0;bottom:9%;text-align:center;color:#333;font:400 11px/1 Georgia,"Times New Roman",serif;font-size:1.9cqw;letter-spacing:.015em;font-variant-numeric:lining-nums tabular-nums;pointer-events:none}
+
+article[lang="zh-Hant"]{font-size:15px}
+@media(min-width:701px){article[lang="zh-Hant"]{font-size:17px}}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.thumbs img{aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.ack{font-size:calc(1em - 2px);color:#444}
+.ack h3{font-size:1em;font-weight:500;color:#111;margin-bottom:.5em}
+.about-work.ack{margin-top:56px}
+.zt{font-size:.88em;margin-left:.3em;font-weight:400}
+.thumbs.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.thumbs+.cap{margin-top:10px}
+.years{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.years::-webkit-scrollbar{display:none}
+.years>a{flex:0 0 auto;white-space:nowrap}
+.years>a:first-child{margin-left:auto}
+.years>a:last-child{margin-right:auto}
+@media(max-width:700px){.years{max-width:min(280px,calc(100% - 48px));margin-left:auto;margin-right:auto;gap:18px;padding:0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}}
+.stack.ph img{width:auto;max-width:100%;max-height:480px;margin:0 auto}
+</style></head><body>
+<header>
+<a class="name" href="#home">CHI CHEN HUANG <span lang="zh-Hant">黃琦蓁</span></a>
+<nav><a href="#works">Works</a><a href="#writing">Writing</a><a href="#about">About</a></nav>
+</header>
+<main id="main"></main>
+<footer id="fabout" hidden><a href="mailto:Chichen.artwork@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="5.5" width="18" height="13" rx="1" fill="currentColor"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5" fill="none" stroke="#fff" stroke-width="1.2"/></svg></a><a href="https://www.threads.com/@t.n_tttttt" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 8.6v5.1a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 6.9"/></svg></a></footer>
+<footer class="light" hidden><a href="mailto:Chichen.artwork@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><rect pathLength="1" x="3" y="5.5" width="18" height="13" rx="1.5"/><path pathLength="1" d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a><a href="https://www.threads.com/@t.n_tttttt" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="0.85" stroke-linecap="round"><circle pathLength="1" cx="12" cy="12" r="3.6"/><path pathLength="1" d="M15.6 8.6v5.1a2.6 2.6 0 0 0 5.2 0V12a8.8 8.8 0 1 0-3.4 6.9"/></svg></a></footer>
+<script>
+/* writing categories: set each text's cat to "artnotes" or "essays" */
+const cats={artnotes:"Art Notes",essays:"Essays"};
+const writingYears=["2026"];
+/* series inside a category + year; add series:"hongkong" to a text to file it there */
+const seriesList={"essays-2026":{hongkong:"《香港札記》"}};
+const about=[
+ "Chi-Chen Huang (b. 1996, Taiwan) is a visual artist whose practice moves between fiber, image-making, objects, installation, and books.",
+ "Her work begins with observations of everyday life, attending to subtle traces that are easily overlooked and gradually fade with time, yet persist in some form. Through drawing, sewing, and repetitive manual labor, she explores the nature of memory and time.",
+ "Her recent work revolves around domestic spaces, family memories, and objects left behind by her grandfather. She approaches art-making as a way of exploring and understanding lived experience."
+];
+/* ===== Add works and texts here ===== */
+const works=[
+ {title:"Sketchbook",info:"2024",slide:true,en:["After my grandfather passed away, I began keeping a small sketchbook to document the house where we had lived together since my childhood. I drew its rooms, furniture, and ordinary objects, many of which had been so familiar to me that I had rarely looked at them closely.", "Through the slow process of drawing, I began to notice details that had long escaped my attention. Things that once formed the background of everyday life gradually became subjects of observation.", "Drawing allowed me to spend time with the house in a different way. What began as an attempt to document a familiar place gradually became a way of revisiting the experiences and relationships that had accumulated within it over the years.", "This sketchbook later became the starting point for a series of works centered on home and memory."],imgs:["img/work1.jpg","img/work3.jpg","img/work2.jpg","img/work4.jpg"]},
+ {title:"The Book of Earth",info:"2024",slide:true,
+ en:["The Book of Earth marks my first exploration of fiber and sewing as artistic media. At the time, I was learning to make bark cloth and spent time wandering through the hills behind my university in search of suitable paper mulberry trees.", "As someone accustomed to urban life, I rarely spent time immersed in nature. Yet the process of gathering materials brought me into an environment I seldom encountered in my everyday life. Surrounded by the natural world, I began to reflect on the account of creation in the Book of Genesis.", "From this experience, I created a textile book inspired by the seven days of creation. Using fiber, fabric, and stitching, I translated the biblical narrative into a sequence of tactile images.", "What began as an exploration of a natural material gradually became a reflection on the relationship between creation, faith, and the physical world. Through the making of this book, I also discovered a new artistic language in the quiet, repetitive gestures of sewing."],
+ imgs:["img/earth1.jpg","img/earth2.jpg","img/earth3.jpg"]},
+ {title:"Double Happiness",info:"2026",med:"Photographs, mirrors, aluminum plate",size:"15 × 90 cm",en:["In Chinese culture, the Double Happiness character (囍) is a familiar symbol in traditional weddings, expressing wishes for happiness and a future life shared by two people. Red is associated with joy and celebration, while white, particularly in traditional rituals, is often associated with mourning and loss.", "While drawing my family home, I noticed that many of the once-vivid red Double Happiness symbols had gradually faded to white. Yet, without thinking, I had colored them red in my sketchbook. This subtle discrepancy between what I saw and what I drew caught my attention.", "Initially, I associated the fading of these symbols with loss. Given the hopes and blessings they originally embodied, the gradual disappearance of their color seemed to suggest unfulfilled wishes. However, as my series of works centered on the family home developed, I came to realize that family life was not shaped by loss alone, but also by countless moments of love, care, and companionship.", "Although the fading of color represents a material loss, it also makes the otherwise invisible passage of time perceptible. Red and white are no longer merely opposing states; together, they carry the memories of a family's life.", "In this work, photographs of the faded Double Happiness symbols are placed alongside mirrors bearing vivid red ones, arranged in a form inspired by traditional Chinese album leaves.", "For a fleeting moment, the faded Double Happiness symbols may regain their vivid red, only to lose it again as the viewer moves. Rather than that brief moment of alignment, I am more interested in the act of searching between the two."],imgs:["img/xi1.jpg","img/xi2.jpg","img/xi3.jpg","img/xi4.jpg"],mix:[0,2,4,5],endImg:true,vidAt:5,vid:"img/xi.mp4",poster:"img/xi-poster.jpg"},
+ {title:"Forest at Play",info:"2026",med:"High-density sponge, muslin, plant dyeing",size:"Dimensions variable",en:["This work marks my first attempt to engage directly with viewers through an interactive installation. Taking play as its starting point, the work draws inspiration from the tangram, a familiar childhood puzzle. I enlarged its seven geometric pieces to a scale that invites bodily participation, using soft materials covered with muslin bearing the traces of leaves through plant dyeing.", "Placed across a lawn, the pieces offer visitors a place to pause and rest, while inviting children to move, rearrange, and assemble them into various plant forms. The traces of plants meet the imagination of play. With each new arrangement, a different form grows, transforming the lawn into a forest that continually changes through play.", "After being run through soy milk, the muslin is hung out to dry. This pretreatment prepares the cloth to take the colour of the plants.", "The leaves are then arranged on the cloth, ready for plant transfer dyeing."],ack:{h:"Acknowledgments",t:"Special thanks to Lin Zhen and Ya-Yu for sharing the experience of gathering plants and dyeing fabrics with me, and to HW for his help with the mathematical calculations that brought the oversized tangram pieces to life."},imgs:["img/fp1.jpg","img/fp2.jpg","img/fp3.jpg","img/fp4.jpg","img/fp5.jpg","img/fp8.jpg","img/fp9.jpg"],ws:2,blocks:[{"i":[0],"p":[0,1]},{"i":[1],"p":[]},{"i":[],"p":[2]},{"i":[2],"p":[]},{"i":[],"p":[3],"g":[3,4,5,6]}]},
+ {title:"Good Things",info:"2026",en:["Shortly before the Lunar New Year in 2026, having just completed Forest at Play, I found myself with some leftover bark cloth and plant materials. Using natural dyes such as turmeric and traditional medicinal herbs, I colored the bark cloth before cutting and stitching it into small persimmons.", "In Taiwanese culture, persimmons carry an auspicious meaning. The Mandarin word for persimmon (柿, shì) sounds like the word for matters or affairs (事, shì), expressing a wish for everything to go well.", "I hung these handmade fruits back onto a branch, playfully bringing different plants together through the transformation of materials. The work became a celebration of the festive season and a gesture of blessing for the coming year."],imgs:["img/sp1.jpg", "img/sp2.jpg", "img/sp3.jpg", "img/sp5.jpg"],blocks:[{"i": [0], "p": [0]}, {"i": [3], "p": []}, {"i": [1], "p": [1,2]}, {"i": [2], "p": []}]},
+ {title:"Coexistence",info:"2025",med:"Red gauze",size:"21 × 28 cm",sizes:{0:"",2:"21 × 8 cm"},cover:"img/oh-cover.jpg",coverBg:"#c4ced4",en:["Following my grandfather's death, I began drawing the house where we had lived together since my childhood.", "In this work, I use sewing to revisit scenes from the family home, constructing images through the overlapping of two layers of red gauze. The color originates from the gradually fading Double Happiness symbols scattered throughout the house. The translucency of the fabric allows both images to occupy the same visual field without completely concealing one another.", "As the two images overlap, some contours become more distinct, while others become blurred through misalignment. The resulting images remain suspended between recognition and obscurity.", "For me, this experience of looking resembles the experience of recalling the family home. Once deeply familiar, these scenes have not entirely disappeared with the passage of time, yet they can no longer be recovered in their original entirety."],imgs:["img/oh1.jpg","img/oh2.jpg","img/oh3.jpg","img/oh4.jpg","img/oh5.jpg"],blocks:[{"i":[0],"p":[0,1,2,3]},{"i":[1,2],"p":[]},{"i":[3],"p":[]},{"i":[4],"p":[]}]},
+ {title:"Learning to Write",info:"2025",en:["Among the objects left behind by my grandfather were several coloring books. As I turned through their pages, I noticed a recurring gesture. Rather than filling the shapes within their outlines, he repeatedly traced the printed contours with a single color, leaving irregular marks along and around the lines.", "Having grown up in rural Taiwan with limited access to formal education, my grandfather could write little beyond his own name and the numerals he used in everyday transactions. Yet these irregularly traced marks seem to preserve a language of his own, offering another way of reading his life.", "This work consists of nine photographs printed on transparent sheets, eight of which are taken from my grandfather's coloring books. By placing these marks in a different visual context, I attempt to imitate his strokes through needle and thread, as though recognizing and repeating his words. This process also becomes a quiet dissolution of the self."],imgs:["img/gb1.jpg","img/gb2.jpg","img/gb3.jpg","img/gb4.jpg"],blocks:[{"i":[0],"p":[0]},{"i":[1],"p":[1]},{"i":[2],"p":[2]},{"i":[3],"p":[]}]},
+ {title:"Animal Guide",info:"2024",med:"Markers, digital, hardcover book",size:"17.6 × 25 cm",cover:"img/ag-cover.jpg",portrait:true,photo:"img/ag-photo.jpg",en:["Having grown up spending time with older members of my family, I came to appreciate Taiwanese Hokkien as a vivid language rich in subtle observations of everyday life. This experience led me to explore Taiwanese proverbs featuring animals.", "I rendered each animal's silhouette using a checkered pattern resembling the transparency grid commonly seen in digital image editing. Each illustration is paired with a proverb presented in Mandarin Chinese, Taiwanese Hokkien in Han characters, and Taiwanese romanization, and collected into a book in the form of an illustrated guide.", "The cover draws on the design of animal guides familiar from my childhood, serving as an entry point while creating a contrast with the book's actual contents. Unlike conventional animal guides, which document the characteristics and habitats of different species, this book collects animals as they have been observed, interpreted, and imagined in everyday life.", "Through the juxtaposition of images and language, I hope to rediscover the humor, imagination, and accumulated lived experience embedded in these familiar expressions. By turning the pages and reading aloud, readers are invited to encounter the playful qualities of spoken language."],imgs:["img/ag-cover.jpg"],book:["img/ag/p01.jpg", "img/ag/p02.jpg", "img/ag/p03.jpg", "img/ag/p04.jpg", "img/ag/p05.jpg", "img/ag/p06.jpg", "img/ag/p07.jpg", "img/ag/p08.jpg", "img/ag/p09.jpg", "img/ag/p10.jpg", "img/ag/p11.jpg", "img/ag/p12.jpg", "img/ag/p13.jpg", "img/ag/p14.jpg", "img/ag/p15.jpg", "img/ag/p16.jpg", "img/ag/p17.jpg", "img/ag/p18.jpg", "img/ag/p19.jpg", "img/ag/p20.jpg", "img/ag/p21.jpg", "img/ag/p22.jpg", "img/ag/p23.jpg", "img/ag/p24.jpg"]}
+];
+const texts=[];
+/* ===================================== */
+let FB=null;
+function mountBook(el,pages){
+ el.parentNode.querySelectorAll(".fbc").forEach(x=>x.remove());
+ const dual=true,N=pages.length;el.innerHTML="";el.className="fb "+(dual?"dual":"single");
+ const bar=document.createElement("div");bar.className="fbc";bar.innerHTML=`<button aria-label="Previous page">‹</button><span></span><button aria-label="Next page">›</button>`;el.after(bar);
+ const [bp,bn]=bar.querySelectorAll("button"),lab=bar.querySelector("span");
+ let k=0,busy=0;
+ // Source pages are full-page JPGs. Covers remain untouched.
+ const agGrid={"2":[[30.37884,50.8935,2.43031],[57.82702,38.31308,4.43174],[62.75911,33.52395,4.43174],[67.69121,28.87777,4.43174]],"3":[[30.59328,48.89207,1.32237],[59.11365,37.02645,3.1451],[64.04575,32.23731,3.1451],[68.90636,27.16226,3.21658]],"4":[[29.23517,50.1787,2.64475],[57.68406,38.52752,4.5747],[62.54467,33.73838,4.64618],[67.54825,29.09221,4.5747]],"5":[[31.95139,45.604,-1.00071],[59.54253,36.66905,2.71623],[64.40315,31.87991,2.78771],[69.4782,27.16226,2.64475]],"6":[[28.16297,47.24803,1.71551],[58.97069,37.16941,3.28806],[63.83131,32.45175,3.35954],[68.83488,27.30522,3.28806]],"7":[[31.52252,49.1065,0.96497],[61.0436,35.16798,1.21515],[65.90422,30.37884,1.28663],[70.83631,25.23231,1.28663]],"8":[[31.95139,42.8163,-2.39457],[59.82845,36.31165,2.43031],[64.68906,31.594,2.50179],[69.69264,26.44746,2.43031]],"9":[[25.94711,46.24732,2.32309],[61.25804,34.88206,1.00071],[66.11866,30.1644,1.07219],[71.05075,25.01787,1.07219]],"10":[[27.23374,44.88921,1.00071],[59.89993,36.24017,2.35883],[64.83202,31.45104,2.35883],[69.69264,26.37598,2.43031]],"11":[[28.87777,44.96069,0.21444],[65.40386,30.80772,-3.1451],[70.26447,26.01858,-3.07362],[75.12509,20.94353,-3.00214]],"12":[[27.87706,44.31737,0.39314],[64.9035,31.2366,-2.64475],[69.76412,26.51894,-2.57327],[74.69621,21.37241,-2.57327]],"13":[[28.94925,43.74553,-0.42888],[66.3331,29.80701,-4.07434],[71.26519,25.01787,-4.07434],[76.1258,20.08578,-4.00286]],"14":[[29.09221,45.10365,0.1787],[64.83202,31.30808,-2.57327],[69.69264,26.59042,-2.50179],[74.62473,21.87277,-2.50179]],"15":[[36.45461,44.67477,-3.71694],[64.11723,32.09435,-1.85847],[68.97784,27.30522,-1.78699],[73.83846,22.23016,-1.71551]],"16":[[25.51823,41.60114,0.21444],[63.40243,32.73767,-1.14367],[68.26305,28.02001,-1.07219],[73.19514,23.30236,-1.07219]],"17":[[29.59257,43.60257,-0.82202],[63.54539,32.59471,-1.28663],[68.406,27.87706,-1.21515],[73.3381,22.73052,-1.21515]],"18":[[31.80843,46.17584,-0.64332],[62.83059,33.30951,-0.57184],[67.76269,28.52037,-0.57184],[72.6233,23.44532,-0.50036]],"19":[[31.02216,42.60186,-2.03717],[63.54539,32.66619,-1.28663],[68.406,27.87706,-1.21515],[73.3381,22.73052,-1.21515]],"20":[[30.45032,42.03002,-2.03717],[62.90207,33.30951,-0.64332],[67.76269,28.52037,-0.57184],[72.76626,23.37384,-0.64332]],"21":[[28.02001,45.38956,0.85776],[64.76054,31.30808,-2.50179],[69.69264,26.51894,-2.50179],[74.55325,21.51537,-2.43031]],"22":[[22.23016,42.03002,2.07291],[64.76054,31.30808,-2.50179],[69.69264,26.59042,-2.50179],[74.55325,21.87277,-2.43031]]};
+ const img=(src,i)=>{
+  const plain=`<img src="${src}" alt="Page ${i+1}" ${i<2?"":'loading="lazy"'} draggable="false">`;
+  const match=src.match(/(?:^|\/)ag\/p(\d+)\.jpg$/i);
+  const parts=match&&agGrid[Number(match[1])];
+  if(!parts)return plain;
+  return `<div class="ag-aligned" role="img" aria-label="Page ${Number(match[1])-1}">${parts.map(([top,bottom,shift])=>`<img src="${src}" alt="" aria-hidden="true" ${i<2?"":'loading="lazy"'} draggable="false" style="clip-path:inset(${top}% 0 ${bottom}% 0);transform:translateY(${shift}%)">`).join("")}<span class="ag-folio" aria-hidden="true">-${Number(match[1])-1}-</span></div>`;
+ };
+ let max,els=[];
+ if(dual){
+  const bk=document.createElement("div");bk.className="bk";el.appendChild(bk);max=N%2?Math.ceil(N/2)-1:N/2;
+  for(let i=0;i<N;i+=2){const l=document.createElement("div");l.className="leaf";l.innerHTML=`<div class="f">${img(pages[i],i)}</div>${pages[i+1]?`<div class="b">${img(pages[i+1],i+1)}</div>`:""}`;bk.appendChild(l);els.push(l)}
+  el.__bk=bk;
+ }else{
+  max=N-1;pages.forEach((p,i)=>{const d=document.createElement("div");d.className="pg";d.innerHTML=img(p,i);el.appendChild(d);els.push(d)});
+ }
+ function paint(moving){
+  els.forEach((e,j)=>{const t=j<k;e.classList.toggle("t",t);
+   if(dual)e.style.zIndex=(j===moving)?100:(t?j:max-j);else e.style.zIndex=t?j:N-j});
+  if(dual){el.__bk.style.transform=k===0?"translateX(-25%)":(k===max&&N%2===0?"translateX(25%)":"none")}
+  bp.disabled=k===0;bn.disabled=k===max;
+  lab.textContent=dual?(k===0?`1 / ${N}`:(k*2+1<=N?`${k*2} – ${k*2+1} / ${N}`:`${N} / ${N}`)):`${k+1} / ${N}`;
+ }
+ function go(d){if(busy)return;const n=k+d;if(n<0||n>max)return;busy=1;const mv=d>0?k:n;k=n;paint(dual?mv:-1);setTimeout(()=>{busy=0;paint(-1)},dual?900:700)}
+ bp.onclick=()=>go(-1);bn.onclick=()=>go(1);
+ el.onclick=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;go(x>(dual?.5:.4)?1:-1)};
+ let sx=0,sy=0;el.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};
+ el.ontouchend=e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){e.preventDefault();go(dx<0?1:-1)}};
+ paint(-1);FB={el,pages,dual,go};
+}
+addEventListener("keydown",e=>{if(!FB||!document.body.contains(FB.el))return;if(e.key==="ArrowRight")FB.go(1);else if(e.key==="ArrowLeft")FB.go(-1)});
+addEventListener("resize",()=>{if(FB&&document.body.contains(FB.el)&&false)mountBook(FB.el,FB.pages)});
+const zs=t=>t.replace(/([\u3400-\u9fff]+)/g,'<span class="zhs">$1</span>');
+const zhOf={"Sketchbook":"寫生本","The Book of Earth":"大地之書","Double Happiness":"喜 喜","Forest at Play":"森林遊憩","Good Things":"好柿","Coexistence":"伴生","Learning to Write":"習字","Animal Guide":"動物圖鑑"};
+const zt=w=>zhOf[w.title]?`<span class="zt">《${zhOf[w.title]}》</span>`:"";
+const label=w=>w.title+zt(w)+(w.info?", "+w.info:"");
+const fig=(w,i)=>`<a href="#work-${i+1}"><img src="${w.cover||w.imgs[0]}" alt="${w.title}"${w.portrait?` style="aspect-ratio:auto;width:auto;max-width:100%;max-height:520px;margin:0 auto"`:w.cover?` style="object-fit:contain;background:${w.coverBg||"#ebf7ed"}"`:""}><div class="capr"><div class="work-caption"><span class="work-title">${zs(w.title)}${zt(w)}</span><span class="work-meta">${[w.info,w.med].filter(Boolean).join(" · ")}</span></div><span class="work-more" aria-hidden="true"><span class="work-chevron">›</span></span></div></a>`;
+const seriesList2=[{id:"water",label:"以手掬水 Scooping Water"},{id:"nature",label:"Notes on Nature"},{id:"indep",label:"Independent Works"}];
+const seriesOf=w=>({"Double Happiness":"water","Sketchbook":"water","Coexistence":"water","Learning to Write":"water","Good Things":"nature","The Book of Earth":"nature","Forest at Play":"nature"})[w.title]||"indep";
+const isYr=v=>/^\d{4}$/.test(v||"");
+const years=list=>[...new Set(list.filter(Boolean))].sort().reverse();
+// horizontal year row, shown only inside Works / Writing
+function yearRow(page,list,h){
+ const y=page==="works"?years([...writingYears,...list]):years(list);
+ return y.length?`<div class="years"><a href="#${page}"${h===page?' class="on"':""}>All</a>${y.map(v=>`<a href="#${page}-${v}"${h===page+"-"+v?' class="on"':""}>${v}</a>`).join("")}</div>`:"";
+}
+// newest first (entries without a year go last)
+works.sort((a,b)=>(b.info||"").localeCompare(a.info||""));
+texts.sort((a,b)=>(b.year||"").localeCompare(a.year||""));
+function render(){
+ const h=location.hash.slice(1)||"home",[page,n,yr,se]=h.split("-"),i=n-1,m=document.getElementById("main");
+ if(page==="works"){const yearMode=n==="year"||isYr(n),keep=w=>isYr(n)?w.info===n:(yearMode||!n)?true:seriesOf(w)===n;m.innerHTML=`<div class="grid">${works.map((w,k)=>keep(w)?fig(w,k):"").join("")}</div>${isYr(n)&&!works.some(w=>w.info===n)?'<p class="cap">Coming soon.</p>':""}`}
+ else if(page==="work"&&works[i]){const w=works[i],p=(i+works.length-1)%works.length,q=(i+1)%works.length;
+  if(w.book){m.innerHTML=`<div class="fb" id="fb"></div><p class="cap">${label(w)}${w.med?`, ${w.med}`:""}</p><article class="about-work mix"><div lang="en">${w.en.map(t=>`<p>${t}</p>`).join("")}</div></article>${w.photo?`<div class="stack ph"><img src="${w.photo}" alt="${w.title}"></div><p class="cap">${label(w)}${w.med?`, ${w.med}`:""}${w.size?`, ${w.size}`:""}</p>`:""}<div class="pager"><a href="#work-${p+1}">← Previous</a><a href="#works">All works</a><a href="#work-${q+1}">Next →</a></div>`;mountBook(document.getElementById("fb"),w.book)}
+  else if(w.slide){m.innerHTML=`<div class="thumbs${w.imgs.length===4?" t4":""}">${w.imgs.map(x=>`<img src="${x}" alt="${w.title}">`).join("")}</div><p class="cap">${label(w)}${w.med?`, ${w.med}${w.size?", "+w.size:""}`:""}</p><article class="about-work"><div lang="en">${w.en.map(t=>`<p>${t}</p>`).join("")}</div></article><div class="pager"><a href="#work-${p+1}">← Previous</a><a href="#works">All works</a><a href="#work-${q+1}">Next →</a></div>`}
+  else if(w.blocks){let h="";w.blocks.forEach(b=>{h+=b.i.map(k=>`<div class="stack"><img src="${w.imgs[k]}" alt="${w.title}"></div><p class="cap">${label(w)}${w.ws&&k>=w.ws?", Making workshop":w.med?`, ${w.med}${(w.sizes&&k in w.sizes?w.sizes[k]:w.size)?", "+(w.sizes&&k in w.sizes?w.sizes[k]:w.size):""}`:""}</p>`).join("");if(b.p.length)h+=`<article class="about-work mix"><div lang="en">${b.p.map(k=>`<p>${w.en[k]}</p>`).join("")}</div></article>`;if(b.g)h+=`<div class="thumbs t4">${b.g.map(k=>`<img src="${w.imgs[k]}" alt="${w.title}">`).join("")}</div><p class="cap">${label(w)}, Making workshop</p>`});
+   if(w.ack)h+=`<article class="about-work ack"><div lang="en"><h3>${w.ack.h}</h3><p>${w.ack.t}</p></div></article>`;
+   h+=`<div class="pager"><a href="#work-${p+1}">← Previous</a><a href="#works">All works</a><a href="#work-${q+1}">Next →</a></div>`;m.innerHTML=h}
+  else if(w.mix){const cuts=w.mix;let h="";cuts.forEach((c,j)=>{const end=cuts[j+1]??w.en.length;
+   h+=(w.endImg&&j===cuts.length-1?"":`<div class="stack"><img src="${w.imgs[j]}" alt="${w.title}"></div><p class="cap">${label(w)}${w.med?`, ${w.med}, ${w.size}`:""}</p>`)+`<article class="about-work mix"><div lang="en">${w.en.slice(c,end).map(t=>`<p>${t}</p>`).join("")}</div></article>`+(end===w.vidAt&&w.vid?`<div class="stack vb"><video src="${w.vid}" poster="${w.poster}" controls playsinline preload="metadata"></video></div><p class="cap">${label(w)}${w.med?`, ${w.med}, ${w.size}`:""}</p>`:"")});if(w.endImg)h+=`<div class="stack"><img src="${w.imgs[w.imgs.length-1]}" alt="${w.title}"></div><p class="cap">${label(w)}${w.med?`, ${w.med}, ${w.size}`:""}</p>`;
+   m.innerHTML=h+`<div class="pager"><a href="#work-${p+1}">← Previous</a><a href="#works">All works</a><a href="#work-${q+1}">Next →</a></div>`}
+  else
+  m.innerHTML=`<div class="stack">${w.imgs.map(x=>`<img src="${x}" alt="${w.title}">`).join("")}${w.vid?`<video src="${w.vid}" poster="${w.poster}" controls playsinline preload="metadata"></video>`:""}</div><p class="cap">${label(w)}${w.med?`, ${w.med}, ${w.size}`:""}</p>${w.en?`<article class="about-work"><div lang="en">${w.en.map(t=>`<p>${t}</p>`).join("")}</div></article>`:""}<div class="pager"><a href="#work-${p+1}">← Previous</a><a href="#works">All works</a><a href="#work-${q+1}">Next →</a></div>`}
+ else if(page==="writing"){
+  const items=texts.map((t,k)=>(!n||t.year===n)?`<a href="#text-${k+1}">${t.title}${t.year?", "+t.year:""}</a>`:"").join("");
+  m.innerHTML=`<div class="list">${items||'<p class="cap">Coming soon.</p>'}</div>`}
+ else if(page==="text"&&texts[i])m.innerHTML=`<article lang="${texts[i].lang||"en"}"><h1>${texts[i].title}</h1>${texts[i].body.map(p=>`<p>${p}</p>`).join("")}${texts[i].img?`<img class="post-img" src="${texts[i].img}" alt="${texts[i].title}">`:""}<div class="pager"><a href="#writing">← Writing</a></div></article>`;
+ else if(page==="about")m.innerHTML=`<article class="about" lang="en"><h1>About</h1>${about.map((p,i)=>`<p>${p}</p>`).join("")}<div class="contact-box"><h2 class="contact">Education</h2><p class="tight">MFA Candidate, Taipei National University of the Arts</p><p class="tight">BFA, National Taiwan University of Arts</p></div><div class="contact-box second"><h2 class="contact">Contact</h2><p class="tight"><a href="mailto:Chichen.artwork@gmail.com">Chichen.artwork@gmail.com</a></p></div></article>`;
+ else m.innerHTML=`<a class="home" href="#works"><div class="flip"><div class="in"><img class="ff" src="img/home.jpg" alt="A person with a backpack walking at night toward a lit stone building"><img class="home-back" src="img/home2.jpg" alt="" aria-hidden="true"></div></div></a>`;
+ /*sec*/const sec=page.startsWith("work")?"#works":(page==="writing"||page==="text")?"#writing":page==="about"?"#about":"";
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===sec));
+ if(page==="works"){const yearMode=n==="year"||isYr(n),L=(href,t,on)=>`<a href="#${href}"${on?' class="on"':""}>${t}</a>`;
+  const seg=`<div class="seg">${L("works","By Series",!yearMode)}${L("works-year","By Year",yearMode)}</div>`;
+  const row=yearMode?`<div class="years">${L("works-year","All",n==="year")}${years([...writingYears,...works.map(w=>w.info)]).map(v=>L("works-"+v,v,n===v)).join("")}</div>`:`<div class="years">${L("works","All",!n)}${seriesList2.map(x=>L("works-"+x.id,x.label,n===x.id)).join("")}</div>`;
+  m.insertAdjacentHTML("afterbegin",seg+row)}
+ if(page==="writing"){
+  const link=(href,label,on)=>`<a href="#${href}"${on?' class="on"':""}>${label}</a>`;
+  const rows=`<div class="years">${link("writing","All",!n)}${writingYears.map(v=>link("writing-"+v,v,n===v)).join("")}</div>`;
+  m.insertAdjacentHTML("afterbegin",rows);
+ }
+ document.getElementById("fabout").hidden=page!=="about";document.querySelector("footer.light").hidden=["works","work","writing","text","about"].includes(page);
+ scrollTo(0,0);
+}
+
+addEventListener("hashchange",render);render();
+
+</script></body></html>
