@@ -1,0 +1,54 @@
+{
+ "/": {
+  "sig": "bc8203db0335b2b2b2020f7adf3ddf6f",
+  "date": "2026-12-30"
+ },
+ "/works/": {
+  "sig": "a662e1528a01dbe8384a21a817a2daa7",
+  "date": "2026-12-30"
+ },
+ "/about/": {
+  "sig": "5b0074f69f0b533e29fcda254c48b903",
+  "date": "2026-12-30"
+ },
+ "/works/double-happiness/": {
+  "sig": "5756a627872162b761f7f0c820d36627",
+  "date": "2026-12-30"
+ },
+ "/works/forest-at-play/": {
+  "sig": "793bf3d511d4c36813f77ad1c186aab4",
+  "date": "2026-12-30"
+ },
+ "/works/good-things/": {
+  "sig": "d67816cd4f88403d334527117479fb7e",
+  "date": "2026-12-30"
+ },
+ "/works/coexistence/": {
+  "sig": "a49190e1d304eaa84d6ab834a7798056",
+  "date": "2026-12-30"
+ },
+ "/works/learning-to-write/": {
+  "sig": "dcb5a949cb36c33fabfb48946295b62d",
+  "date": "2026-12-30"
+ },
+ "/works/sketchbook/": {
+  "sig": "04c55a5c30ed2194a8c8aef689e5ecfc",
+  "date": "2026-12-30"
+ },
+ "/works/the-book-of-earth/": {
+  "sig": "8b0419212a313b5d9d1d88aae2baa564",
+  "date": "2026-12-30"
+ },
+ "/works/animal-guide/": {
+  "sig": "d7702dd87ad598c8e9166136cdec6285",
+  "date": "2026-12-30"
+ },
+ "/writing/": {
+  "sig": "69e6ac3445260b189f174b233ac54c3f",
+  "date": "2026-12-30"
+ },
+ "/writing/landscape-and-us-wang-ya-hui-traveler/": {
+  "sig": "1223149c6869b2765dfe98236a801481",
+  "date": "2026-12-30"
+ }
+}
