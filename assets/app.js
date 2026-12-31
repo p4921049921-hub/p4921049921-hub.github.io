@@ -1,9 +1,8 @@
 const IM={"img/ag-cover.jpg":[1400,1977,[400,800,1200,1400]],"img/ag-photo.jpg":[1200,1800,[400,800,1200]],"img/ag/p01.jpg":[1001,1414,[400,800,1001]],"img/ag/p02.jpg":[1001,1399,[400,800,1001]],"img/ag/p03.jpg":[1001,1399,[400,800,1001]],"img/ag/p04.jpg":[1001,1399,[400,800,1001]],"img/ag/p05.jpg":[1001,1399,[400,800,1001]],"img/ag/p06.jpg":[1001,1399,[400,800,1001]],"img/ag/p07.jpg":[1001,1399,[400,800,1001]],"img/ag/p08.jpg":[1001,1399,[400,800,1001]],"img/ag/p09.jpg":[1001,1399,[400,800,1001]],"img/ag/p10.jpg":[1001,1399,[400,800,1001]],"img/ag/p11.jpg":[1001,1399,[400,800,1001]],"img/ag/p12.jpg":[1001,1399,[400,800,1001]],"img/ag/p13.jpg":[1001,1399,[400,800,1001]],"img/ag/p14.jpg":[1001,1399,[400,800,1001]],"img/ag/p15.jpg":[1001,1399,[400,800,1001]],"img/ag/p16.jpg":[1001,1399,[400,800,1001]],"img/ag/p17.jpg":[1001,1399,[400,800,1001]],"img/ag/p18.jpg":[1001,1399,[400,800,1001]],"img/ag/p19.jpg":[1001,1399,[400,800,1001]],"img/ag/p20.jpg":[1001,1399,[400,800,1001]],"img/ag/p21.jpg":[1001,1399,[400,800,1001]],"img/ag/p22.jpg":[1001,1399,[400,800,1001]],"img/ag/p23.jpg":[1001,1399,[400,800,1001]],"img/ag/p24.jpg":[1000,1412,[400,800,1000]],"img/earth1.jpg":[1800,1200,[400,800,1200,1800]],"img/earth2.jpg":[1800,1200,[400,800,1200,1800]],"img/earth3.jpg":[1800,1200,[400,800,1200,1800]],"img/fp1.jpg":[1800,1350,[400,800,1200,1800]],"img/fp2.jpg":[1800,1350,[400,800,1200,1800]],"img/fp3.jpg":[1028,1028,[400,800,1028]],"img/fp4.jpg":[1800,1800,[400,800,1200,1800]],"img/fp5.jpg":[1800,1800,[400,800,1200,1800]],"img/fp8.jpg":[708,708,[400,708]],"img/fp9.jpg":[680,680,[400,680]],"img/gb1.jpg":[1800,1200,[400,800,1200,1800]],"img/gb2.jpg":[1800,1200,[400,800,1200,1800]],"img/gb3.jpg":[1800,1800,[400,800,1200,1800]],"img/gb4.jpg":[1800,1200,[400,800,1200,1800]],"img/home.jpg":[1800,1800,[400,800,1200,1800]],"img/home2.jpg":[1000,1000,[400,800,1000]],"img/oh-cover.jpg":[1400,1050,[400,800,1200,1400]],"img/oh1.jpg":[2000,1148,[400,800,1200,1800,2000]],"img/oh2.jpg":[1800,1238,[400,800,1200,1800]],"img/oh3.jpg":[1800,1098,[400,800,1200,1800]],"img/oh4.jpg":[1800,1232,[400,800,1200,1800]],"img/oh5.jpg":[1800,1259,[400,800,1200,1800]],"img/sp1.jpg":[1800,1350,[400,800,1200,1800]],"img/sp2.jpg":[1800,1350,[400,800,1200,1800]],"img/sp3.jpg":[1800,1800,[400,800,1200,1800]],"img/sp5.jpg":[1800,1800,[400,800,1200,1800]],"img/venice.jpg":[1127,530,[400,800,1127]],"img/work1.jpg":[1572,1231,[400,800,1200,1572]],"img/work2.jpg":[1572,1277,[400,800,1200,1572]],"img/work3.jpg":[1572,1274,[400,800,1200,1572]],"img/work4.jpg":[1572,1293,[400,800,1200,1572]],"img/xi-poster.jpg":[688,688,[400,688]],"img/xi1.jpg":[1800,1800,[400,800,1200,1800]],"img/xi2.jpg":[1800,1200,[400,800,1200,1800]],"img/xi3.jpg":[1800,1200,[400,800,1200,1800]],"img/xi4.jpg":[1800,1800,[400,800,1200,1800]],"img/ya-hui-wang-detail.jpg":[1460,973,[400,800,1200,1460]],"img/ya-hui-wang-traveler.jpg":[1800,1200,[400,800,1200,1800]]};
 const writingYears=["2026"];
 const about=[
- "Chi-Chen Huang (b. 1996, Taiwan) is a visual artist whose practice moves between fiber, image-making, objects, installation, and books.",
- "Her work begins with observations of everyday life, attending to subtle traces that are easily overlooked and gradually fade with time, yet persist in some form. Through drawing, sewing, and repetitive manual labor, she explores the nature of memory and time.",
- "Her recent work revolves around domestic spaces, family memories, and objects left behind by her grandfather. She approaches art-making as a way of exploring and understanding lived experience."
+"Chi-Chen Huang (b. 1996, Taiwan) works across fiber, image-making, installation, and books. Her practice attends to subtle traces of everyday life and the relationship between memory and time. Her recent work takes domestic spaces, family memories, and objects left behind by her grandfather as points of departure. Through drawing, sewing, and repetitive manual labor, she explores how memories persist, fade, and transform over time.",
+"Her practice also extends to the natural world, exploring organic materials and processes through experimentation and play. Alongside her artistic practice, she writes about art, reflecting on exhibitions, artworks, and experiences of looking."
 ];
 /* ===== Add works and texts here =====
    slug = permanent URL part (/works/<slug>/). NEVER change a slug once it has been published. */
@@ -20,7 +19,7 @@ const works=[
  {slug:"animal-guide",title:"Animal Guide",info:"2024",med:"Markers, digital, hardcover book",size:"17.6 × 25 cm",cover:"img/ag-cover.jpg",portrait:true,photo:"img/ag-photo.jpg",en:["Having grown up spending time with older members of my family, I came to appreciate Taiwanese Hokkien as a vivid language rich in subtle observations of everyday life. This experience led me to explore Taiwanese proverbs featuring animals.", "I rendered each animal's silhouette using a checkered pattern resembling the transparency grid commonly seen in digital image editing. Each illustration is paired with a proverb presented in Mandarin Chinese, Taiwanese Hokkien in Han characters, and Taiwanese romanization, and collected into a book in the form of an illustrated guide.", "The cover draws on the design of animal guides familiar from my childhood, serving as an entry point while creating a contrast with the book's actual contents. Unlike conventional animal guides, which document the characteristics and habitats of different species, this book collects animals as they have been observed, interpreted, and imagined in everyday life.", "Through the juxtaposition of images and language, I hope to rediscover the humor, imagination, and accumulated lived experience embedded in these familiar expressions. By turning the pages and reading aloud, readers are invited to encounter the playful qualities of spoken language."],imgs:["img/ag-cover.jpg"],book:["img/ag/p01.jpg", "img/ag/p02.jpg", "img/ag/p03.jpg", "img/ag/p04.jpg", "img/ag/p05.jpg", "img/ag/p06.jpg", "img/ag/p07.jpg", "img/ag/p08.jpg", "img/ag/p09.jpg", "img/ag/p10.jpg", "img/ag/p11.jpg", "img/ag/p12.jpg", "img/ag/p13.jpg", "img/ag/p14.jpg", "img/ag/p15.jpg", "img/ag/p16.jpg", "img/ag/p17.jpg", "img/ag/p18.jpg", "img/ag/p19.jpg", "img/ag/p20.jpg", "img/ag/p21.jpg", "img/ag/p22.jpg", "img/ag/p23.jpg", "img/ag/p24.jpg"]}
 ];
 /* Writing. slug = permanent URL part (/writing/<slug>/).  date = shown text, iso = YYYY or YYYY-MM(-DD), year = filter.
-   epigraph/figures are optional; figures[].after (-1 = top of page, above the title) = index of the paragraph the photo follows. Text must stay verbatim. */
+   epigraph/figures are optional; figures[].after (-1 = directly under the title and date) = index of the paragraph the photo follows. Text must stay verbatim. */
 const texts=[
  {slug:"landscape-and-us-wang-ya-hui-traveler",lang:"zh-Hant",year:"2026",date:"2026.12",iso:"2026-12",
   title:"〈風景中的我們——王雅慧《旅行者》觀展札記〉",
@@ -33,17 +32,17 @@ const texts=[
   ],
   body:[
 "近日臺北換上了雨季的新面孔，以暗色的天空、濕冷的空氣，預示著另一個季節的到來。",
-"「哈啾！」還未意識到二十億光年的孤獨，便已先因臺北的濕冷打了幾個噴嚏。",
-"連日陰鬱的天色裡，王雅慧的《旅行者》正在北美館靜靜展出，展場中的一件錄像作品，正是借用了谷川俊太郎這首詩的名字〈二十億光年的孤獨〉。",
-"作為一個生活在城市光害裡的人，仰頭尋找星星對我而言，似乎早已成為一件徒然的事。而在王雅慧的《二十億光年的孤獨》（2009）中，我卻意外地在熟悉的城市風景裡尋獲了遍佈的星宿。",
-"這件作品一眼望去，是尋常不過的城市夜景。整齊劃一的巨大方塊佇立在夜色之中，窗格間的燈火此起彼落、明滅交錯。藝術家以點與線串起這些散落的光點，使它們如同星斗一般，在城市的夜色中逐漸連成不同的星象。",
-"窗框在時間推移下的明與滅，使我不由自主地想像著一扇扇窗後的日常。燈亮起時，他或許剛結束工作返家，又或者剛與朋友道別；燈暗下時，他準備入睡了嗎？還是正要走進夜色，赴一場夜裡的聚會？",
+"「哈啾！」還未意識到二十億光年的孤獨，便已先因臺北的濕冷一連打了幾個噴嚏。",
+"連日陰鬱的天色裡，王雅慧的《旅行者》正在北美館靜靜地展示著，展場中的一件錄像作品，正是借用了谷川俊太郎這首詩的名字〈二十億光年的孤獨〉。",
+"作為一個生活在城市光害裡的人，仰頭尋找星辰對我而言，似乎早已成為一件徒然的事。然而，王雅慧的《二十億光年的孤獨》（2009），卻使我在熟悉的城市風景中，意外尋獲了遍佈的星宿。",
+"這件作品一眼望去，是尋常不過的城市夜景。整齊劃一的巨大方塊佇立在夜色之中，窗格間的燈火此起彼落、明滅交錯。藝術家以點與線串起這些散落的光點，使它們如同星斗一般，在城市夜幕中逐漸連成不同的星象。",
+"而窗框在時間推移下的明與滅，也使我不禁想像著一扇扇窗後的日常。燈亮起時，那窗框裡的人或許剛結束工作返家，又或者剛與朋友道別；燈暗下時，他準備入睡了嗎？還是正要走進夜色，赴一場夜裡的聚會？",
 "展覽論述中有這麼一段話：「每一次轉身、每一次前進所留下的軌跡，最終都會是整體圖像的一部分。」對屋內的人而言，燈光的啟閉不過是日常裡極其微小的行動，然而，這些行為卻也在不知不覺中改變著城市夜景的樣貌。每一扇窗有著各自亮起與暗下的時間，而城市的風景，也就在這些彼此相異的時間裡不斷重組、鋪展。",
-"我非常喜歡王雅慧的作品，在於她總能使平凡事物顯得浪漫而有溫度。觀看這件作品時，我幾乎忘了藝術家賦予它的名字《二十億光年的孤獨》。坐在展場暗隅中望著眼前明滅的光影，我感受到的反而是心中孤獨的逐漸消解。",
-"平日裡，我獨自居住於城市中一棟方塊般的公寓大樓，窗框的明滅全然由自己決定。我的窗旁緊鄰著許多陌生的窗，而那些窗後的人們，也許過著與我相差無幾的日子。我們各自經歷著無人知曉的日常，儘管在空間上如此鄰近，卻從未真正知悉彼此。",
+"我非常喜歡王雅慧的作品，在於她總能使平凡事物顯得浪漫而有溫度。觀看這件作品時，我幾乎忘卻藝術家賦予它的名字《二十億光年的孤獨》。興許是因為當我在黑暗中凝視眼前交錯的光影時，心中泛起的漣漪，反倒是孤獨的逐漸消解。",
+"平日裡，我獨自居住於城市中一棟方塊般的公寓大樓，窗框的明滅全然由自己決定。我的窗旁緊鄰著許多陌生的窗，而那些窗後的人們，也許過著與我相差無幾的日子。我們各自經歷著無人知曉的日常，但儘管在空間上如此鄰近，卻從未真正知悉彼此。",
 "當這些如星斗般閃爍的日常彼此相連，我方才意識到自己並非僅是孤立的個體，而是時刻與他者交織，共同成為一場風景、一個名字、一種星象、一段故事的微光。",
-"如同那些各自存在的星斗，我們都擁有著獨屬於自己的位置與時間，卻也在不經意間參與著一個更為廣大的世界。",
-"也許今晚回到住處，當我再一次伸手按下開關點燃我的窗框時，在某個我所不知曉的他方，一幅風景也正因為我的到來而有了些許變化。"
+"如同那些各自存在的星斗，我們皆擁有著獨屬於自己的位置與時間，卻也在不經意中參與著一個更為廣大的世界。",
+"也許今晚回到住處，當我再一次伸手按下開關點燃我的窗框時，在某個我所不知曉的他方，一幅風景也正因我的到來而有了些許變化。"
  ]}
 ];
 /* ===================================== */
@@ -205,8 +204,8 @@ function textHtml(t){
  const ps=t.body.map(x=>`<p>${x}</p>`);let top="";
  (t.figures||[]).forEach((f,n)=>{
   const fig=`<figure class="tfig">${pic(f.img,{alt:f.alt,sizes:SZ.text,eager:f.after<0})}<figcaption class="cap">${f.cap}${f.credit?`　${f.credit}`:""}</figcaption></figure>`;
-  if(f.after<0)top+=fig;else ps[f.after]+=fig});   // after:-1 = very top, above the title; else directly after paragraph #after
- return `<article class="tx" lang="${t.lang||"en"}">${top}<h1>${t.title}</h1>${t.date?`<p class="tmeta">${t.date}</p>`:""}${t.epigraph?`<blockquote class="epi"><p>${t.epigraph.t}</p><p class="by">${t.epigraph.by}</p></blockquote>`:""}${ps.join("")}<div class="pager"><a href="/writing/">← Writing</a></div></article>`;
+  if(f.after<0)top+=fig;else ps[f.after]+=fig});   // after:-1 = directly under the title and date; else directly after paragraph #after
+ return `<article class="tx" lang="${t.lang||"en"}"><h1>${t.title}</h1>${t.date?`<p class="tmeta">${t.date}</p>`:""}${top}${t.epigraph?`<blockquote class="epi"><p>${t.epigraph.t}</p><p class="by">${t.epigraph.by}</p></blockquote>`:""}${ps.join("")}<div class="pager"><a href="/writing/">← Writing</a></div></article>`;
 }
 function pageHtml(){
  FIRST=true;
@@ -216,7 +215,7 @@ function pageHtml(){
  if(R==="text"){const t=texts.find(x=>x.slug===SL);return t?textHtml(t):"<p>Not found.</p>"}
  if(R==="about")return `<article class="about" lang="en"><h1>About</h1>${about.map(p=>`<p>${p}</p>`).join("")}<div class="contact-box"><h2 class="contact">Education</h2><p class="tight">MFA Candidate, Taipei National University of the Arts</p><p class="tight">BFA, National Taiwan University of Arts</p></div><div class="contact-box second"><h2 class="contact">Contact</h2><p class="tight"><a href="mailto:hello@chichenhuang.com">hello@chichenhuang.com</a></p></div></article>`;
  if(R==="404")return `<article><h1>Page not found</h1><p>This page does not exist. <a href="/">Return to the homepage</a> or see the <a href="/works/">works</a>.</p></article>`;
- return `<h1 class="sr">Chi-Chen Huang 黃琦蓁 — Visual Artist</h1><a class="home" href="/works/"><div class="flip"><div class="in">${pic("img/home.jpg",{cls:"ff",alt:"A person with a backpack walking at night toward a lit stone building",sizes:SZ.home,eager:true})}${pic("img/home2.jpg",{cls:"home-back",alt:"",hidden:true,sizes:SZ.home,eager:true,low:true})}</div></div></a>`;
+ return `<h1 class="sr">Chi-Chen Huang 黃琦蓁</h1><a class="home" href="/works/"><div class="flip"><div class="in">${pic("img/home.jpg",{cls:"ff",alt:"A person with a backpack walking at night toward a lit stone building",sizes:SZ.home,eager:true})}${pic("img/home2.jpg",{cls:"home-back",alt:"",hidden:true,sizes:SZ.home,eager:true,low:true})}</div></div></a>`;
 }
 
 /* ---------- boot ---------- */

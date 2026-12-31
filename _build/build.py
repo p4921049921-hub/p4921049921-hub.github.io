@@ -93,7 +93,7 @@ def workimgs(w):
     return L
 PERSON={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang","alternateName":["黃琦蓁","Chi Chen Huang","Chichen Huang","Huang Chi-Chen"],
  "givenName":"Chi-Chen","familyName":"Huang","jobTitle":"Visual artist","url":SITE+"/",
- "description":"Chi-Chen Huang (黃琦蓁, b. 1996, Taiwan) is a visual artist whose practice moves between fiber, image-making, objects, installation, and books.",
+ "description":"Chi-Chen Huang (黃琦蓁, b. 1996, Taiwan) works across fiber, image-making, installation, and books. Her practice attends to subtle traces of everyday life and the relationship between memory and time.",
  "birthDate":"1996","nationality":{"@type":"Country","name":"Taiwan"},
  "knowsAbout":["Contemporary art","Fiber art","Installation art","Artists' books","Drawing","Sewing"],
  "email":EMAIL,"sameAs":[THREADS],
@@ -120,8 +120,8 @@ def og_image(key,src,bg_from=None):
     return f"{SITE}/{out}"
 
 meta={}   # url -> dict(title, desc, og, ogalt, jsonld[], robots, canon, type)
-home_desc="Portfolio of Chi-Chen Huang 黃琦蓁, a Taiwanese visual artist (b. 1996) working across fiber, image-making, objects, installation and books."
-meta["/"]=dict(title=f"{NAME} — Visual Artist",desc=home_desc,og=og_image("home","img/home.jpg"),ogalt="A person with a backpack walking at night toward a lit stone building",
+home_desc="Portfolio of Chi-Chen Huang 黃琦蓁, a Taiwanese visual artist (b. 1996) working across fiber, image-making, installation and books."
+meta["/"]=dict(title=NAME,desc=home_desc,og=og_image("home","img/home.jpg"),ogalt="A person with a backpack walking at night toward a lit stone building",
  ld=[{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":f"{SITE}/#website","url":SITE+"/","name":NAME,"alternateName":["Chi-Chen Huang","黃琦蓁"],"inLanguage":["en","zh-Hant"],"publisher":PREF,"author":PREF},PERSON]}])
 works_list=[{"@type":"ListItem","position":i+1,"url":f"{SITE}/works/{w['slug']}/","name":w["title"]+(f" {zhOf[w['title']]}" if w["title"] in zhOf else "")} for i,w in enumerate(works)]
 meta["/works/"]=dict(title=f"Works — {NAME}",desc="Selected works by Chi-Chen Huang 黃琦蓁: installations, textile and fiber works, photographs, drawings and artist's books, 2024–2026.",
@@ -185,6 +185,10 @@ FOOT_HOME=('<footer class="light"><a href="mailto:%s" aria-label="Email"><svg vi
 LEGACY_JS=("(function(){var h=location.hash;if(h.length<2)return;var m=h.slice(1).split('-'),p=m[0],n=m[1],S=%s,t=null;"
  "if(p==='work'&&S[n-1])t='/works/'+S[n-1]+'/';else if(p==='works')t='/works/'+(n?'#'+n:'');"
  "else if(p==='writing'||p==='text')t='/writing/';else if(p==='about')t='/about/';if(t)location.replace(t)})();")%json.dumps(LEGACY)
+MAIL_JS=("(function(){var t;function toast(m){var e=document.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=m;e.classList.add('on');clearTimeout(t);t=setTimeout(function(){e.classList.remove('on')},2400)}"
+ "function copy(a){var s=a.getAttribute('href').slice(7);if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(s).then(function(){toast('Email address copied: '+s)},function(){toast(s)});toast(s)}"
+ "document.addEventListener('click',function(e){var a=e.target.closest('a[href^=\"mailto:\"]');if(!a)return;var left=false;function f(){left=true}addEventListener('blur',f,{once:true});document.addEventListener('visibilitychange',f,{once:true});setTimeout(function(){removeEventListener('blur',f);if(!left)copy(a)},900)})})();")
+# (if no mail app opens after a mailto click, the address is copied and a small notice is shown)
 SECTION={"works":"/works/","work":"/works/","writing":"/writing/","text":"/writing/","about":"/about/"}
 sitemap_urls=[]
 def build(url,d):
@@ -225,7 +229,7 @@ def build(url,d):
      f'<body data-r="{r}"{slug} data-pre>\n<header>\n<a class="name" href="/">CHI CHEN HUANG <span lang="zh-Hant">黃琦蓁</span></a>\n<nav>{nav}</nav>\n</header>\n'
      f'<main id="main">{m}</main>\n{foot}\n'
      +(f'<script src="/assets/app.js?v={V}" defer></script>\n' if needjs else "")
-     +(f'<script>{LEGACY_JS}</script>\n' if r=="home" else "")+'</body></html>\n')
+     +(f'<script>{LEGACY_JS}</script>\n' if r=="home" else "")+(f'<script>{MAIL_JS}</script>\n' if "mailto:" in (m+foot) else "")+'</body></html>\n')
     return out
 
 # lastmod registry: date changes only when a page's content changes

@@ -45,6 +45,7 @@ The visual design is final. Do not alter colours, spacing, fonts, sizes, layout,
 - Background white `#fff`, text `#111`, inactive nav `#888`. Accent wine-red: About headings `#a02e2a`, home social icons `#943e35` (hover `#7a2a26`).
 - Fonts (Google Fonts, `display=swap`): body **Newsreader** (17 px; 19 px ≥ 701 px) with **Noto Serif TC** for Chinese; site name **Cormorant Garamond 700** (25 px; 29 px ≥ 701 px) with `-webkit-text-stroke:.7px`, letter-spacing .06em, and 黃琦蓁 in Noto Serif TC 500; Noto Sans / Noto Sans TC are loaded for UI text. Chinese inside body text is 2 px smaller (`article[lang="zh-Hant"]` 15 px / 17 px).
 - Header centred (phones: 48 px space above the name, desktop 36 px): `CHI CHEN HUANG 黃琦蓁`, then nav `Works  Writing  About` (active item `#111`). Main column max-width 1180 px; text columns 34 em (About 36 em), text justified, hyphenation on (off in About).
+- Phones, home page only: header top space 72 px (other pages 48 px); the home photo is `min(100%, 100vh − 214px)` so the page never scrolls. Footer icons have an invisible 6 px touch extension (`footer a::after`), visual size unchanged.
 - Works list: single column, max-width 560 px, gap 72 px (32 px mobile), images 4:3 cover-cropped with 6 px radius; portrait cover (Animal Guide) shown at original ratio, max-height 520 px; cover images with `coverBg` use `object-fit:contain` on that colour. Under each image: title + small `《中文》`; on hover (desktop) year · medium slide up, chevron drifts right.
 - Works page controls: segmented **By Series / By Year**, then a one-line, horizontally scrollable row (series, or years). Series: `以手掬水 Scooping Water`, `Notes on Nature`, `Independent Works`.
 - Work page: stacked images (radius 2 px) with one-line captions `Title《中文》, year, medium, size`; paragraphs between images as defined by `blocks` / `mix` in `data.js`; pager `← Previous · All works · Next →`.
@@ -74,10 +75,12 @@ Every page gets: unique `<title>`, `<meta description>` (≤ 160 chars), canonic
 
 - Work title: `Title 中文 (year) — Chi-Chen Huang 黃琦蓁`. Both English and Chinese names of the artist and of every work must appear in title/alt/JSON-LD so both can be searched. Artist alternate names: 黃琦蓁, Chi Chen Huang, Chichen Huang, Huang Chi-Chen.
 - Work description: `Title《中文》, year. Medium. First paragraph…` trimmed to 160 chars.
+- Home page title / og:title / twitter:title / H1 is exactly `Chi-Chen Huang 黃琦蓁` (no "Visual Artist" suffix); the description retains the artist identity for search; Person data follows the current About introduction.
 - Work JSON-LD: `VisualArtwork` (name, alternateName zh, creator → `/#artist`, dateCreated, artMedium, width/height when `size` is `W × H cm`, ImageObject list, description, series via `isPartOf`) + `BreadcrumbList`. Home: `WebSite` + `Person`. Works: `CollectionPage` + `ItemList`. About: `ProfilePage`.
 - Social image per work: `img/og/<slug>.jpg`, 1200×630, the whole image (never cropped) on its average colour; home/works/about use `img/og/home.jpg`.
 - `sitemap.xml` lists every indexable page with `lastmod` (changes only when the page or its images change) and `image:image` entries per work. Empty/`noindex` pages (Writing while empty, 404) are excluded. `robots.txt` allows all, disallows `/_build/`, and points to the sitemap.
 - Every `<img>` has meaningful `alt`: `Title 中文, year, by Chi-Chen Huang 黃琦蓁` (home photo: descriptive; decorative duplicates `alt=""` + `aria-hidden`). Each page has exactly one `<h1>` (visually hidden `.sr` on image-led pages).
+- Email links are `mailto:` links. Because many computers have no mail app, a tiny script copies the address and shows a small notice ("Email address copied") when no mail app opens after a click. Keep it on every page that has an email link.
 - Contact email everywhere: **hello@chichenhuang.com** (not the old gmail address).
 
 ## 5. Images & performance rules
@@ -111,7 +114,7 @@ See section 6b for texts (Writing).
 
 Texts live in the `texts` array of `_build/data.js`; each gets a real page at `/writing/<slug>/`. Same rules as works: read this file first, touch nothing else, keep the design, rebuild, verify (section 7).
 
-**Fields:** `slug` (permanent, English, kebab-case), `title` (exactly as given, including 〈 〉), `lang` (`"zh-Hant"` or `"en"`), `year` (filter, e.g. `"2026"`), `date` (displayed, e.g. `"2026.12"`), `iso` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`, for Article `datePublished` and sorting), `summary` (1 short sentence, ≤ 160 chars: used ONLY as the meta description — it is deliberately NOT shown in the Writing list), optional `epigraph:{t,by}`, optional `figures:[{after,img,alt,cap,credit}]` (`after` = index of the paragraph the photo follows; `-1` = very top of the page, above the title), optional `thumb:{img,alt}` (small photo shown above the title in the Writing list), and `body` (array of paragraphs).
+**Fields:** `slug` (permanent, English, kebab-case), `title` (exactly as given, including 〈 〉), `lang` (`"zh-Hant"` or `"en"`), `year` (filter, e.g. `"2026"`), `date` (displayed, e.g. `"2026.12"`), `iso` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`, for Article `datePublished` and sorting), `summary` (1 short sentence, ≤ 160 chars: used ONLY as the meta description — it is deliberately NOT shown in the Writing list), optional `epigraph:{t,by}`, optional `figures:[{after,img,alt,cap,credit}]` (`after` = index of the paragraph the photo follows; `-1` = directly under the title and date), optional `thumb:{img,alt}` (small photo shown above the title in the Writing list), and `body` (array of paragraphs).
 
 **Text is verbatim.** Never correct, reword, re-punctuate, translate or merge paragraphs; quotes stay inside their paragraphs. Ask the owner if something looks like a typo.
 
@@ -119,7 +122,7 @@ Texts live in the `texts` array of `_build/data.js`; each gets a real page at `/
 **Modify:** edit the object (never the `slug`), rebuild; `lastmod` updates by itself.
 **Delete:** remove the object; keep the old URL alive with a redirect page (`meta refresh` + canonical to `/writing/`) and drop it from the sitemap; if it was the last text, `/writing/` returns to `noindex`. Remove unused images.
 
-**Reading design (do not change without being asked):** Chinese text 15 px (17 px ≥ 701 px), line-height 1.95, column 34 em (≈ 34 characters per line), justified, no hyphenation, paragraph gap 1.5 em; title 22 px on desktop (on phones it shrinks to stay on ONE line, ≈15 px), date 13 px `#888`; epigraph indented with a 1 px `#ddd` rule, `#555`; photo full column width, 2 px radius, ratio untouched, lazy, left-aligned `.cap`. Writing list: centred; optional small thumbnail (≤ 220 px wide, ratio kept), title (one line on phones) and date (13 px `#888`); no summary text.
+**Reading design (do not change without being asked):** Chinese text 15 px (17 px ≥ 701 px), line-height 1.95, column 34 em (≈ 34 characters per line), justified, no hyphenation, paragraph gap 1.5 em; title 22 px on desktop, 20 px on phones (may wrap to two lines); the title is the first element of the page, the photo follows under the date, date 13 px `#888`; epigraph indented with a 1 px `#ddd` rule, `#555`; photo full column width, 2 px radius, ratio untouched, lazy, centred `.cap`. Writing list: centred; optional small thumbnail (≤ 220 px wide, ratio kept), title (one line on phones) and date (13 px `#888`); no summary text.
 
 ## 7. Verification checklist (every change)
 

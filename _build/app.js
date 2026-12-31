@@ -150,8 +150,8 @@ function textHtml(t){
  const ps=t.body.map(x=>`<p>${x}</p>`);let top="";
  (t.figures||[]).forEach((f,n)=>{
   const fig=`<figure class="tfig">${pic(f.img,{alt:f.alt,sizes:SZ.text,eager:f.after<0})}<figcaption class="cap">${f.cap}${f.credit?`　${f.credit}`:""}</figcaption></figure>`;
-  if(f.after<0)top+=fig;else ps[f.after]+=fig});   // after:-1 = very top, above the title; else directly after paragraph #after
- return `<article class="tx" lang="${t.lang||"en"}">${top}<h1>${t.title}</h1>${t.date?`<p class="tmeta">${t.date}</p>`:""}${t.epigraph?`<blockquote class="epi"><p>${t.epigraph.t}</p><p class="by">${t.epigraph.by}</p></blockquote>`:""}${ps.join("")}<div class="pager"><a href="/writing/">← Writing</a></div></article>`;
+  if(f.after<0)top+=fig;else ps[f.after]+=fig});   // after:-1 = directly under the title and date; else directly after paragraph #after
+ return `<article class="tx" lang="${t.lang||"en"}"><h1>${t.title}</h1>${t.date?`<p class="tmeta">${t.date}</p>`:""}${top}${t.epigraph?`<blockquote class="epi"><p>${t.epigraph.t}</p><p class="by">${t.epigraph.by}</p></blockquote>`:""}${ps.join("")}<div class="pager"><a href="/writing/">← Writing</a></div></article>`;
 }
 function pageHtml(){
  FIRST=true;
@@ -161,7 +161,7 @@ function pageHtml(){
  if(R==="text"){const t=texts.find(x=>x.slug===SL);return t?textHtml(t):"<p>Not found.</p>"}
  if(R==="about")return `<article class="about" lang="en"><h1>About</h1>${about.map(p=>`<p>${p}</p>`).join("")}<div class="contact-box"><h2 class="contact">Education</h2><p class="tight">MFA Candidate, Taipei National University of the Arts</p><p class="tight">BFA, National Taiwan University of Arts</p></div><div class="contact-box second"><h2 class="contact">Contact</h2><p class="tight"><a href="mailto:hello@chichenhuang.com">hello@chichenhuang.com</a></p></div></article>`;
  if(R==="404")return `<article><h1>Page not found</h1><p>This page does not exist. <a href="/">Return to the homepage</a> or see the <a href="/works/">works</a>.</p></article>`;
- return `<h1 class="sr">Chi-Chen Huang 黃琦蓁 — Visual Artist</h1><a class="home" href="/works/"><div class="flip"><div class="in">${pic("img/home.jpg",{cls:"ff",alt:"A person with a backpack walking at night toward a lit stone building",sizes:SZ.home,eager:true})}${pic("img/home2.jpg",{cls:"home-back",alt:"",hidden:true,sizes:SZ.home,eager:true,low:true})}</div></div></a>`;
+ return `<h1 class="sr">Chi-Chen Huang 黃琦蓁</h1><a class="home" href="/works/"><div class="flip"><div class="in">${pic("img/home.jpg",{cls:"ff",alt:"A person with a backpack walking at night toward a lit stone building",sizes:SZ.home,eager:true})}${pic("img/home2.jpg",{cls:"home-back",alt:"",hidden:true,sizes:SZ.home,eager:true,low:true})}</div></div></a>`;
 }
 
 /* ---------- boot ---------- */

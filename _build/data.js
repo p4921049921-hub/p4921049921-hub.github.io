@@ -1,8 +1,7 @@
 const writingYears=["2026"];
 const about=[
- "Chi-Chen Huang (b. 1996, Taiwan) is a visual artist whose practice moves between fiber, image-making, objects, installation, and books.",
- "Her work begins with observations of everyday life, attending to subtle traces that are easily overlooked and gradually fade with time, yet persist in some form. Through drawing, sewing, and repetitive manual labor, she explores the nature of memory and time.",
- "Her recent work revolves around domestic spaces, family memories, and objects left behind by her grandfather. She approaches art-making as a way of exploring and understanding lived experience."
+"Chi-Chen Huang (b. 1996, Taiwan) works across fiber, image-making, installation, and books. Her practice attends to subtle traces of everyday life and the relationship between memory and time. Her recent work takes domestic spaces, family memories, and objects left behind by her grandfather as points of departure. Through drawing, sewing, and repetitive manual labor, she explores how memories persist, fade, and transform over time.",
+"Her practice also extends to the natural world, exploring organic materials and processes through experimentation and play. Alongside her artistic practice, she writes about art, reflecting on exhibitions, artworks, and experiences of looking."
 ];
 /* ===== Add works and texts here =====
    slug = permanent URL part (/works/<slug>/). NEVER change a slug once it has been published. */
@@ -19,7 +18,7 @@ const works=[
  {slug:"animal-guide",title:"Animal Guide",info:"2024",med:"Markers, digital, hardcover book",size:"17.6 × 25 cm",cover:"img/ag-cover.jpg",portrait:true,photo:"img/ag-photo.jpg",en:["Having grown up spending time with older members of my family, I came to appreciate Taiwanese Hokkien as a vivid language rich in subtle observations of everyday life. This experience led me to explore Taiwanese proverbs featuring animals.", "I rendered each animal's silhouette using a checkered pattern resembling the transparency grid commonly seen in digital image editing. Each illustration is paired with a proverb presented in Mandarin Chinese, Taiwanese Hokkien in Han characters, and Taiwanese romanization, and collected into a book in the form of an illustrated guide.", "The cover draws on the design of animal guides familiar from my childhood, serving as an entry point while creating a contrast with the book's actual contents. Unlike conventional animal guides, which document the characteristics and habitats of different species, this book collects animals as they have been observed, interpreted, and imagined in everyday life.", "Through the juxtaposition of images and language, I hope to rediscover the humor, imagination, and accumulated lived experience embedded in these familiar expressions. By turning the pages and reading aloud, readers are invited to encounter the playful qualities of spoken language."],imgs:["img/ag-cover.jpg"],book:["img/ag/p01.jpg", "img/ag/p02.jpg", "img/ag/p03.jpg", "img/ag/p04.jpg", "img/ag/p05.jpg", "img/ag/p06.jpg", "img/ag/p07.jpg", "img/ag/p08.jpg", "img/ag/p09.jpg", "img/ag/p10.jpg", "img/ag/p11.jpg", "img/ag/p12.jpg", "img/ag/p13.jpg", "img/ag/p14.jpg", "img/ag/p15.jpg", "img/ag/p16.jpg", "img/ag/p17.jpg", "img/ag/p18.jpg", "img/ag/p19.jpg", "img/ag/p20.jpg", "img/ag/p21.jpg", "img/ag/p22.jpg", "img/ag/p23.jpg", "img/ag/p24.jpg"]}
 ];
 /* Writing. slug = permanent URL part (/writing/<slug>/).  date = shown text, iso = YYYY or YYYY-MM(-DD), year = filter.
-   epigraph/figures are optional; figures[].after (-1 = top of page, above the title) = index of the paragraph the photo follows. Text must stay verbatim. */
+   epigraph/figures are optional; figures[].after (-1 = directly under the title and date) = index of the paragraph the photo follows. Text must stay verbatim. */
 const texts=[
  {slug:"landscape-and-us-wang-ya-hui-traveler",lang:"zh-Hant",year:"2026",date:"2026.12",iso:"2026-12",
   title:"〈風景中的我們——王雅慧《旅行者》觀展札記〉",
@@ -32,17 +31,17 @@ const texts=[
   ],
   body:[
 "近日臺北換上了雨季的新面孔，以暗色的天空、濕冷的空氣，預示著另一個季節的到來。",
-"「哈啾！」還未意識到二十億光年的孤獨，便已先因臺北的濕冷打了幾個噴嚏。",
-"連日陰鬱的天色裡，王雅慧的《旅行者》正在北美館靜靜展出，展場中的一件錄像作品，正是借用了谷川俊太郎這首詩的名字〈二十億光年的孤獨〉。",
-"作為一個生活在城市光害裡的人，仰頭尋找星星對我而言，似乎早已成為一件徒然的事。而在王雅慧的《二十億光年的孤獨》（2009）中，我卻意外地在熟悉的城市風景裡尋獲了遍佈的星宿。",
-"這件作品一眼望去，是尋常不過的城市夜景。整齊劃一的巨大方塊佇立在夜色之中，窗格間的燈火此起彼落、明滅交錯。藝術家以點與線串起這些散落的光點，使它們如同星斗一般，在城市的夜色中逐漸連成不同的星象。",
-"窗框在時間推移下的明與滅，使我不由自主地想像著一扇扇窗後的日常。燈亮起時，他或許剛結束工作返家，又或者剛與朋友道別；燈暗下時，他準備入睡了嗎？還是正要走進夜色，赴一場夜裡的聚會？",
+"「哈啾！」還未意識到二十億光年的孤獨，便已先因臺北的濕冷一連打了幾個噴嚏。",
+"連日陰鬱的天色裡，王雅慧的《旅行者》正在北美館靜靜地展示著，展場中的一件錄像作品，正是借用了谷川俊太郎這首詩的名字〈二十億光年的孤獨〉。",
+"作為一個生活在城市光害裡的人，仰頭尋找星辰對我而言，似乎早已成為一件徒然的事。然而，王雅慧的《二十億光年的孤獨》（2009），卻使我在熟悉的城市風景中，意外尋獲了遍佈的星宿。",
+"這件作品一眼望去，是尋常不過的城市夜景。整齊劃一的巨大方塊佇立在夜色之中，窗格間的燈火此起彼落、明滅交錯。藝術家以點與線串起這些散落的光點，使它們如同星斗一般，在城市夜幕中逐漸連成不同的星象。",
+"而窗框在時間推移下的明與滅，也使我不禁想像著一扇扇窗後的日常。燈亮起時，那窗框裡的人或許剛結束工作返家，又或者剛與朋友道別；燈暗下時，他準備入睡了嗎？還是正要走進夜色，赴一場夜裡的聚會？",
 "展覽論述中有這麼一段話：「每一次轉身、每一次前進所留下的軌跡，最終都會是整體圖像的一部分。」對屋內的人而言，燈光的啟閉不過是日常裡極其微小的行動，然而，這些行為卻也在不知不覺中改變著城市夜景的樣貌。每一扇窗有著各自亮起與暗下的時間，而城市的風景，也就在這些彼此相異的時間裡不斷重組、鋪展。",
-"我非常喜歡王雅慧的作品，在於她總能使平凡事物顯得浪漫而有溫度。觀看這件作品時，我幾乎忘了藝術家賦予它的名字《二十億光年的孤獨》。坐在展場暗隅中望著眼前明滅的光影，我感受到的反而是心中孤獨的逐漸消解。",
-"平日裡，我獨自居住於城市中一棟方塊般的公寓大樓，窗框的明滅全然由自己決定。我的窗旁緊鄰著許多陌生的窗，而那些窗後的人們，也許過著與我相差無幾的日子。我們各自經歷著無人知曉的日常，儘管在空間上如此鄰近，卻從未真正知悉彼此。",
+"我非常喜歡王雅慧的作品，在於她總能使平凡事物顯得浪漫而有溫度。觀看這件作品時，我幾乎忘卻藝術家賦予它的名字《二十億光年的孤獨》。興許是因為當我在黑暗中凝視眼前交錯的光影時，心中泛起的漣漪，反倒是孤獨的逐漸消解。",
+"平日裡，我獨自居住於城市中一棟方塊般的公寓大樓，窗框的明滅全然由自己決定。我的窗旁緊鄰著許多陌生的窗，而那些窗後的人們，也許過著與我相差無幾的日子。我們各自經歷著無人知曉的日常，但儘管在空間上如此鄰近，卻從未真正知悉彼此。",
 "當這些如星斗般閃爍的日常彼此相連，我方才意識到自己並非僅是孤立的個體，而是時刻與他者交織，共同成為一場風景、一個名字、一種星象、一段故事的微光。",
-"如同那些各自存在的星斗，我們都擁有著獨屬於自己的位置與時間，卻也在不經意間參與著一個更為廣大的世界。",
-"也許今晚回到住處，當我再一次伸手按下開關點燃我的窗框時，在某個我所不知曉的他方，一幅風景也正因為我的到來而有了些許變化。"
+"如同那些各自存在的星斗，我們皆擁有著獨屬於自己的位置與時間，卻也在不經意中參與著一個更為廣大的世界。",
+"也許今晚回到住處，當我再一次伸手按下開關點燃我的窗框時，在某個我所不知曉的他方，一幅風景也正因我的到來而有了些許變化。"
  ]}
 ];
 /* ===================================== */
