@@ -1,54 +1,62 @@
 {
  "/": {
-  "sig": "1ce16fda4a8d469baceffd83fb7d29c9",
-  "date": "2026-12-31"
+  "sig": "591e150afec14340138f3e1c6068b76c",
+  "date": "2027-01-01"
  },
  "/works/": {
-  "sig": "d6b2d5adaf606e167c0e5e4b782a8e8c",
-  "date": "2026-12-30"
+  "sig": "e8cdfd921f8f590dd44e3263ee4e3c5c",
+  "date": "2027-01-01"
  },
  "/about/": {
-  "sig": "867a21a6789b911037e0084c829bed91",
-  "date": "2026-12-31"
+  "sig": "774523fb5c9b1b61edb95a317056886c",
+  "date": "2027-01-01"
  },
  "/works/double-happiness/": {
-  "sig": "345b0ef8c1b36bdb021fcc111d95c151",
-  "date": "2026-12-30"
+  "sig": "d73956b52375093c9c17f750fefe08bc",
+  "date": "2027-01-01"
  },
  "/works/forest-at-play/": {
-  "sig": "55248e554417dac65a7457da26df4f5e",
-  "date": "2026-12-30"
+  "sig": "60610ffa9acaed82d023047d911f01b1",
+  "date": "2027-01-01"
  },
  "/works/good-things/": {
-  "sig": "442d01f7d57360554d292977bafb9c8e",
-  "date": "2026-12-30"
+  "sig": "1dbd4749f5f7723a6bdcf085180cb91a",
+  "date": "2027-01-01"
  },
  "/works/coexistence/": {
-  "sig": "a0d4e1ea4788445f59ec4ee9c4e5d28e",
-  "date": "2026-12-30"
+  "sig": "4f323d8199540641350b5976890505ed",
+  "date": "2027-01-01"
  },
  "/works/learning-to-write/": {
-  "sig": "a4ec46ef1ae975a7c4ec4de8607ea837",
-  "date": "2026-12-30"
+  "sig": "0a1214286d936b9e81b36e74e3ea2e75",
+  "date": "2027-01-01"
  },
  "/works/sketchbook/": {
-  "sig": "23e409bab8da3c2811289b6b37321885",
-  "date": "2026-12-30"
+  "sig": "3b3be31afc2aabe744053685f3409a9a",
+  "date": "2027-01-01"
  },
  "/works/the-book-of-earth/": {
-  "sig": "b60e473760ca8b2b91728e0f8f7dc463",
-  "date": "2026-12-30"
+  "sig": "b063cea049dafbc8c82e396eb8b3032c",
+  "date": "2027-01-01"
  },
  "/works/animal-guide/": {
-  "sig": "d70a70e7e69511b79203087786ffda68",
-  "date": "2026-12-30"
+  "sig": "043208f5799b4dfc0a8eade751e18c98",
+  "date": "2027-01-01"
  },
  "/writing/": {
-  "sig": "e9a3d3850c23542ca6e10ab5f2bab8cf",
-  "date": "2026-12-30"
+  "sig": "3edac5ca183921e31b873e11de3ab2db",
+  "date": "2027-01-01"
  },
  "/writing/landscape-and-us-wang-ya-hui-traveler/": {
-  "sig": "a721eb97943eceac8a6e39233fdfc2b6",
-  "date": "2026-12-30"
+  "sig": "845b830830c5a92e216a2f8ab5e3d8e7",
+  "date": "2027-01-01"
+ },
+ "/works/22-belongings/": {
+  "sig": "79d31a56ddbd8c15af9457851904abc9",
+  "date": "2027-01-01"
+ },
+ "/licensing/": {
+  "sig": "a1460cb9227f0e83ec847c3599f8156f",
+  "date": "2027-01-01"
  }
 }

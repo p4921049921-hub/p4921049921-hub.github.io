@@ -1,21 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url><loc>https://chichenhuang.com/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
+<url><loc>https://chichenhuang.com/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>1.0</priority>
 <image:image><image:loc>https://chichenhuang.com/img/home.jpg</image:loc></image:image>
 </url>
-<url><loc>https://chichenhuang.com/works/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
+<url><loc>https://chichenhuang.com/works/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
 </url>
-<url><loc>https://chichenhuang.com/about/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+<url><loc>https://chichenhuang.com/about/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
 </url>
-<url><loc>https://chichenhuang.com/writing/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/writing/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 </url>
-<url><loc>https://chichenhuang.com/works/double-happiness/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/works/double-happiness/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/xi1.jpg</image:loc><image:title>Double Happiness 喜 喜</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/xi2.jpg</image:loc><image:title>Double Happiness 喜 喜</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/xi3.jpg</image:loc><image:title>Double Happiness 喜 喜</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/xi4.jpg</image:loc><image:title>Double Happiness 喜 喜</image:title></image:image>
 </url>
-<url><loc>https://chichenhuang.com/works/forest-at-play/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/works/22-belongings/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<image:image><image:loc>https://chichenhuang.com/img/bl1.jpg</image:loc><image:title>22 Belongings 22件遺物</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/bl2.jpg</image:loc><image:title>22 Belongings 22件遺物</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/bl3.jpg</image:loc><image:title>22 Belongings 22件遺物</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/bl4.jpg</image:loc><image:title>22 Belongings 22件遺物</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/bl5.jpg</image:loc><image:title>22 Belongings 22件遺物</image:title></image:image>
+</url>
+<url><loc>https://chichenhuang.com/works/forest-at-play/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/fp1.jpg</image:loc><image:title>Forest at Play 森林遊憩</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/fp2.jpg</image:loc><image:title>Forest at Play 森林遊憩</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/fp3.jpg</image:loc><image:title>Forest at Play 森林遊憩</image:title></image:image>
@@ -24,13 +31,13 @@
 <image:image><image:loc>https://chichenhuang.com/img/fp8.jpg</image:loc><image:title>Forest at Play 森林遊憩</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/fp9.jpg</image:loc><image:title>Forest at Play 森林遊憩</image:title></image:image>
 </url>
-<url><loc>https://chichenhuang.com/works/good-things/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/works/good-things/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/sp1.jpg</image:loc><image:title>Good Things 好柿</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/sp2.jpg</image:loc><image:title>Good Things 好柿</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/sp3.jpg</image:loc><image:title>Good Things 好柿</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/sp5.jpg</image:loc><image:title>Good Things 好柿</image:title></image:image>
 </url>
-<url><loc>https://chichenhuang.com/works/coexistence/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/works/coexistence/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/oh-cover.jpg</image:loc><image:title>Coexistence 伴生</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/oh1.jpg</image:loc><image:title>Coexistence 伴生</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/oh2.jpg</image:loc><image:title>Coexistence 伴生</image:title></image:image>
@@ -38,29 +45,31 @@
 <image:image><image:loc>https://chichenhuang.com/img/oh4.jpg</image:loc><image:title>Coexistence 伴生</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/oh5.jpg</image:loc><image:title>Coexistence 伴生</image:title></image:image>
 </url>
-<url><loc>https://chichenhuang.com/works/learning-to-write/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/works/learning-to-write/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/gb1.jpg</image:loc><image:title>Learning to Write 習字</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/gb2.jpg</image:loc><image:title>Learning to Write 習字</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/gb3.jpg</image:loc><image:title>Learning to Write 習字</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/gb4.jpg</image:loc><image:title>Learning to Write 習字</image:title></image:image>
 </url>
-<url><loc>https://chichenhuang.com/works/sketchbook/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/works/sketchbook/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/work1.jpg</image:loc><image:title>Sketchbook 寫生本</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/work3.jpg</image:loc><image:title>Sketchbook 寫生本</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/work2.jpg</image:loc><image:title>Sketchbook 寫生本</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/work4.jpg</image:loc><image:title>Sketchbook 寫生本</image:title></image:image>
 </url>
-<url><loc>https://chichenhuang.com/works/the-book-of-earth/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/works/the-book-of-earth/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/earth1.jpg</image:loc><image:title>The Book of Earth 大地之書</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/earth2.jpg</image:loc><image:title>The Book of Earth 大地之書</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/earth3.jpg</image:loc><image:title>The Book of Earth 大地之書</image:title></image:image>
 </url>
-<url><loc>https://chichenhuang.com/works/animal-guide/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/works/animal-guide/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/ag-cover.jpg</image:loc><image:title>Animal Guide 動物圖鑑</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/ag-photo.jpg</image:loc><image:title>Animal Guide 動物圖鑑</image:title></image:image>
 </url>
-<url><loc>https://chichenhuang.com/writing/landscape-and-us-wang-ya-hui-traveler/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/writing/landscape-and-us-wang-ya-hui-traveler/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/ya-hui-wang-traveler.jpg</image:loc><image:title>王雅慧《二十億光年的孤獨》，2009</image:title></image:image>
 <image:image><image:loc>https://chichenhuang.com/img/ya-hui-wang-detail.jpg</image:loc><image:title>王雅慧《二十億光年的孤獨》，2009</image:title></image:image>
+</url>
+<url><loc>https://chichenhuang.com/licensing/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.3</priority>
 </url>
 </urlset>

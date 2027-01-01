@@ -178,3 +178,15 @@ article[lang="zh-Hant"]{font-size:15px}
 @media(max-width:700px){body[data-r="home"] header{padding-top:72px}body[data-r="home"] .flip{width:min(100%,calc(100vh - 214px))}}
 /* Bigger touch area for the footer icons (visual size unchanged): invisible 6 px extension on every side */
 footer a{position:relative}footer a::after{content:"";position:absolute;inset:-6px}
+/* 22 Belongings — editorial sequence */
+.ed .edone img,.ed .edpair img{border-radius:2px;display:block}
+.ed .edone+.cap{margin-top:10px}
+.ed .edone,.ed .edpair{margin-top:96px}
+.ed>h1+.edone{margin-top:0}
+.ed .edpair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3.4vw,40px);align-items:start}
+.ed+.pager{margin-top:96px}
+img.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(255,255,255,.98);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0}
+@media(max-width:700px){.ed .edone,.ed .edpair{margin-top:72px}.ed+.pager{margin-top:72px}.ed .edpair{gap:12px}}
+@media(max-width:339px){.ed .edpair{grid-template-columns:1fr;gap:48px}}

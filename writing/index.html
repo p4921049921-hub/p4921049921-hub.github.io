@@ -6,6 +6,7 @@
 <meta name="author" content="Chi-Chen Huang 黃琦蓁">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
+<link rel="license" href="https://chichenhuang.com/licensing/">
 <link rel="canonical" href="https://chichenhuang.com/writing/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chi-Chen Huang 黃琦蓁">
@@ -207,6 +208,18 @@ article[lang="zh-Hant"]{font-size:15px}
 @media(max-width:700px){body[data-r="home"] header{padding-top:72px}body[data-r="home"] .flip{width:min(100%,calc(100vh - 214px))}}
 /* Bigger touch area for the footer icons (visual size unchanged): invisible 6 px extension on every side */
 footer a{position:relative}footer a::after{content:"";position:absolute;inset:-6px}
+/* 22 Belongings — editorial sequence */
+.ed .edone img,.ed .edpair img{border-radius:2px;display:block}
+.ed .edone+.cap{margin-top:10px}
+.ed .edone,.ed .edpair{margin-top:96px}
+.ed>h1+.edone{margin-top:0}
+.ed .edpair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,3.4vw,40px);align-items:start}
+.ed+.pager{margin-top:96px}
+img.zoom{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(255,255,255,.98);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0}
+@media(max-width:700px){.ed .edone,.ed .edpair{margin-top:72px}.ed+.pager{margin-top:72px}.ed .edpair{gap:12px}}
+@media(max-width:339px){.ed .edpair{grid-template-columns:1fr;gap:48px}}
 </style></head><body data-r="writing" data-pre>
 <header>
 <a class="name" href="/">CHI CHEN HUANG <span lang="zh-Hant">黃琦蓁</span></a>
@@ -214,5 +227,5 @@ footer a{position:relative}footer a::after{content:"";position:absolute;inset:-6
 </header>
 <main id="main"><h1 class="sr">Writing — Chi-Chen Huang 黃琦蓁</h1><div class="years"><a href="#all" class="on">All</a><a href="#2026">2026</a></div><div class="list"><a href="/writing/landscape-and-us-wang-ya-hui-traveler/"><img src="/img/ya-hui-wang-traveler.jpg" srcset="/img/ya-hui-wang-traveler-400.webp 400w, /img/ya-hui-wang-traveler-800.webp 800w" sizes="(max-width:700px) 160px, 220px" width="1800" height="1200" alt="王雅慧《二十億光年的孤獨》（2009）：夜晚的城市公寓大樓與連成星象的光點" loading="eager" decoding="async" fetchpriority="high"><span class="lt">〈風景中的我們——王雅慧《旅行者》觀展札記〉</span><span class="ld">2026.12</span></a></div></main>
 
-<script src="/assets/app.js?v=f7663505" defer></script>
+<script src="/assets/app.js?v=5f31e88b" defer></script>
 </body></html>

@@ -54,6 +54,12 @@ def render(pw_page,r,slug=None):
     pw_page.goto(f"http://127.0.0.1:{PORT}/__dev.html{q}",wait_until="load")
     return pw_page.evaluate("document.getElementById('main').innerHTML")
 
+LICENSING_MAIN=(
+ '<article class="about" lang="en"><h1>Image Licensing</h1>'
+ '<p>All images on this website, including photographs of artworks, installation views and documentation, are © Chi-Chen Huang. All rights reserved, unless a different credit or rights holder is stated in the caption or on the page.</p>'
+ '<p>Artworks, exhibitions and texts by other artists that appear in the Writing section remain the property of those artists and their institutions. Photographs credited to others remain the property of their photographers.</p>'
+ '<p>No image may be copied, reproduced, published, modified or used commercially without prior written permission.</p>'
+ '<p>To request a license for editorial, exhibition, publication or other use, please write to <a href="mailto:hello@chichenhuang.com">hello@chichenhuang.com</a> (see the contact details on the <a href="/about/">About</a> page).</p></article>')
 pages={}   # url -> dict(route, slug, main)
 with sync_playwright() as p:
     br=p.chromium.launch(); pg=br.new_page()
@@ -68,6 +74,7 @@ with sync_playwright() as p:
     for url,r,slug in routes:
         pages[url]=dict(route=r,slug=slug,main=render(pg,r,slug))
     pages["/404.html"]=dict(route="404",slug=None,main=render(pg,"404"))
+    pages["/licensing/"]=dict(route="licensing",slug=None,main=LICENSING_MAIN)
     br.close()
 srv.shutdown(); os.remove("__dev.html")
 os.makedirs("img/og",exist_ok=True)
@@ -81,10 +88,19 @@ def trim(s,n):
     return c.rstrip(" ,;:.")+"…"
 def esc(s): return html.escape(s,quote=True)
 def absimg(src): return f"{SITE}/{src}"
-def imgobj(src,cap=None):
+LICENSE_URL=f"{SITE}/licensing/"          # rights statement page (built below)
+ACQUIRE_URL=f"{SITE}/about/"              # About page: contact hello@chichenhuang.com
+OWN_NOTICE="© Chi-Chen Huang. All rights reserved."
+def imgobj(src,cap=None,notice=None):
+    """ImageObject with rights data. Default = Chi-Chen Huang's own image. For images that show other
+    artists' work or third-party photos pass an explicit `notice` (see data.js figure.copyright)."""
     W,H,_=IM[src]
     o={"@type":"ImageObject","url":absimg(src),"contentUrl":absimg(src),"width":W,"height":H}
     if cap: o["caption"]=cap
+    o["copyrightNotice"]=notice or OWN_NOTICE
+    if not notice: o["copyrightHolder"]={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang"}; o["creator"]={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang"}; o["creditText"]="Chi-Chen Huang"
+    o["license"]=LICENSE_URL
+    o["acquireLicensePage"]=ACQUIRE_URL
     return o
 def workimgs(w):
     L=[]
@@ -93,7 +109,7 @@ def workimgs(w):
     return L
 PERSON={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang","alternateName":["黃琦蓁","Chi Chen Huang","Chichen Huang","Huang Chi-Chen"],
  "givenName":"Chi-Chen","familyName":"Huang","jobTitle":"Visual artist","url":SITE+"/",
- "description":"Chi-Chen Huang (黃琦蓁, b. 1996, Taiwan) works across fiber, image-making, installation, and books. Her practice attends to subtle traces of everyday life and the relationship between memory and time.",
+ "description":"Chi-Chen Huang (黃琦蓁, b. 1996, Taiwan) is a visual artist whose practice moves between fiber, image-making, objects, installation, and books.",
  "birthDate":"1996","nationality":{"@type":"Country","name":"Taiwan"},
  "knowsAbout":["Contemporary art","Fiber art","Installation art","Artists' books","Drawing","Sewing"],
  "email":EMAIL,"sameAs":[THREADS],
@@ -120,7 +136,7 @@ def og_image(key,src,bg_from=None):
     return f"{SITE}/{out}"
 
 meta={}   # url -> dict(title, desc, og, ogalt, jsonld[], robots, canon, type)
-home_desc="Portfolio of Chi-Chen Huang 黃琦蓁, a Taiwanese visual artist (b. 1996) working across fiber, image-making, installation and books."
+home_desc="Portfolio of Chi-Chen Huang 黃琦蓁, a Taiwanese visual artist (b. 1996) working across fiber, image-making, objects, installation and books."
 meta["/"]=dict(title=NAME,desc=home_desc,og=og_image("home","img/home.jpg"),ogalt="A person with a backpack walking at night toward a lit stone building",
  ld=[{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":f"{SITE}/#website","url":SITE+"/","name":NAME,"alternateName":["Chi-Chen Huang","黃琦蓁"],"inLanguage":["en","zh-Hant"],"publisher":PREF,"author":PREF},PERSON]}])
 works_list=[{"@type":"ListItem","position":i+1,"url":f"{SITE}/works/{w['slug']}/","name":w["title"]+(f" {zhOf[w['title']]}" if w["title"] in zhOf else "")} for i,w in enumerate(works)]
@@ -131,6 +147,8 @@ about_desc=trim(" ".join(D["about"][:2]),160)
 meta["/about/"]=dict(title=f"About — {NAME}",desc=about_desc,og=meta["/"]["og"],ogalt=meta["/"]["ogalt"],
  ld=[{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":f"{SITE}/about/#page","url":f"{SITE}/about/","name":f"About — {NAME}","isPartOf":{"@id":f"{SITE}/#website"},"mainEntity":PERSON},crumbs([("Home","/"),("About","/about/")])]}])
 meta["/writing/"]=dict(title=f"Writing — {NAME}",desc=f"Writing by {NAME}.",og=meta["/"]["og"],ogalt=meta["/"]["ogalt"],ld=[],robots="noindex,follow" if not texts else None)
+meta["/licensing/"]=dict(title=f"Image Licensing — {NAME}",desc="Copyright and licensing information for images on chichenhuang.com. All rights reserved; license requests: hello@chichenhuang.com.",og=meta["/"]["og"],ogalt=meta["/"]["ogalt"],
+ ld=[{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":f"{SITE}/licensing/#page","url":f"{SITE}/licensing/","name":"Image Licensing","isPartOf":{"@id":f"{SITE}/#website"},"about":PREF},crumbs([("Home","/"),("Image Licensing","/licensing/")])]}])
 meta["/404.html"]=dict(title=f"Page not found — {NAME}",desc="",og=meta["/"]["og"],ogalt=meta["/"]["ogalt"],ld=[],robots="noindex,follow",nocanon=True)
 for i,w in enumerate(works):
     url=f"/works/{w['slug']}/";zh=zhOf.get(w["title"])
@@ -145,7 +163,9 @@ for i,w in enumerate(works):
          "inLanguage":"en","image":[imgobj(s,cap) for s in workimgs(w)],"isPartOf":{"@id":f"{SITE}/works/#page"},
          "mainEntityOfPage":SITE+url}
     if zh: art["alternateName"]=[zh,full]
-    if w.get("info"): art["dateCreated"]=w["info"]
+    if w.get("info"): art["dateCreated"]=w.get("created") or w["info"]
+    art["copyrightNotice"]=OWN_NOTICE; art["copyrightHolder"]={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang"}
+    art["license"]=LICENSE_URL; art["acquireLicensePage"]=ACQUIRE_URL
     if w.get("med"): art["artMedium"]=w["med"]; art["artform"]="Artwork"
     art.update(size_dim(w.get("size")))
     if w.get("size"): art["size"]=w["size"]
@@ -166,7 +186,7 @@ for t in texts:
          "datePublished":t.get("iso") or t.get("year"),"dateModified":t.get("iso") or t.get("year"),"articleSection":"Writing","wordCount":len(re.sub(r"\s","",body))}
     ios=[]
     for g in fs:
-        io=imgobj(g["img"],g["alt"]); io["creditText"]=g.get("credit","").replace("攝影：","")
+        io=imgobj(g["img"],g["alt"],g.get("copyright")); io["creditText"]=g.get("credit","").replace("攝影：","")
         if g.get("credit"): io["creator"]={"@type":"Person","name":g["credit"].replace("攝影：","")}
         ios.append(io)
     if ios: art["image"]=ios
@@ -200,6 +220,7 @@ def build(url,d):
     h.append('<meta name="author" content="Chi-Chen Huang 黃琦蓁">')
     h.append(f'<meta name="robots" content="{robots}">')
     h.append('<meta name="theme-color" content="#ffffff">')
+    h.append(f'<link rel="license" href="{LICENSE_URL}">')
     if not mt.get("nocanon"): h.append(f'<link rel="canonical" href="{canon}">')
     og=mt["og"]
     ty="article" if r=="text" else "website"
@@ -218,7 +239,7 @@ def build(url,d):
     if mm:
         t=mm.group(0); ss=re.search(r' srcset="([^"]+)"',t); sz=re.search(r' sizes="([^"]+)"',t); sr=re.search(r' src="([^"]+)"',t)
         if ss: pre=f'<link rel="preload" as="image" href="{sr.group(1)}" imagesrcset="{ss.group(1)}" imagesizes="{sz.group(1)}" fetchpriority="high">'
-    needjs = r in("works","writing") or (r=="work" and '<div class="fb" id="fb">' in m)
+    needjs = r in("works","writing") or (r=="work" and ('<div class="fb" id="fb">' in m or 'class="ed"' in m))
     sec=SECTION.get(r,"")
     nav="".join(f'<a href="{u}"{" class=\"on\"" if u==sec else ""}>{n}</a>' for n,u in(("Works","/works/"),("Writing","/writing/"),("About","/about/")))
     foot=FOOT_ABOUT if r=="about" else (FOOT_HOME if r in("home","404") else "")
@@ -254,7 +275,7 @@ json.dump(reg,open(reg_p,"w"),indent=1)
 wmap={f"/works/{w['slug']}/":w for w in works}
 tmap={f"/writing/{t['slug']}/":t for t in texts}
 sm=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
-prio={"/":"1.0","/works/":"0.9","/about/":"0.7"}
+prio={"/":"1.0","/works/":"0.9","/about/":"0.7","/licensing/":"0.3"}
 for url in sitemap_urls:
     sm.append(f'<url><loc>{SITE}{url}</loc><lastmod>{reg[url]["date"]}</lastmod><changefreq>monthly</changefreq><priority>{prio.get(url,"0.8")}</priority>')
     w=wmap.get(url)

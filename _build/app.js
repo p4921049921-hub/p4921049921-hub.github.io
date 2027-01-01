@@ -23,7 +23,8 @@ const SZ={
  home:"(max-width:700px) calc(100vw - 40px), 400px",
  ph:"(max-width:700px) calc(100vw - 40px), 320px",
  text:"(max-width:700px) calc(100vw - 40px), 580px",
- thumb:"(max-width:700px) 160px, 220px"
+ thumb:"(max-width:700px) 160px, 220px",
+ edhalf:"(max-width:700px) calc(50vw - 28px), 540px"
 };
 const webp=(s,w,W)=>"/"+s.replace(/\.jpg$/i,w===W?".webp":"-"+w+".webp");
 let FIRST=true; // the first "eager" image of a page is the LCP candidate
@@ -125,6 +126,14 @@ function workHtml(w){
  if(w.slide){
   const t4=w.imgs.length===4;
   return h1+`<div class="thumbs${t4?" t4":""}">${w.imgs.map((x,k)=>pic(x,{alt,sizes:t4?SZ.t4:SZ.t3,eager:k<2})).join("")}</div><p class="cap">${label(w)}${w.med?`, ${w.med}${w.size?", "+w.size:""}`:""}</p><article class="about-work"><div lang="en">${para(w.en)}</div></article>`+pager}
+ if(w.ed){
+  // editorial layout (22 Belongings): wide view + caption once + text, close-up, side-by-side details, closing wide view; photos open in a lightbox
+  const A=k=>`${alt} — ${w.details[k]}`;let h=h1;
+  w.ed.forEach((b,n)=>{
+   h+=b.pair?`<div class="edpair">${b.i.map(k=>pic(w.imgs[k],{alt:A(k),sizes:SZ.edhalf,cls:"zoom"})).join("")}</div>`:`<div class="edone">${pic(w.imgs[b.i[0]],{alt:A(b.i[0]),sizes:SZ.work,eager:n===0,cls:"zoom"})}</div>`;
+   if(b.cap)h+=`<p class="cap">${label(w)}${w.med?`, ${w.med}${w.size?", "+w.size:""}`:""}</p>`;
+   if(b.p)h+=`<article class="about-work"><div lang="en">${b.p.map(k=>`<p>${w.en[k]}</p>`).join("")}</div></article>`});
+  return `<div class="ed">${h}</div>`+pager}
  if(w.blocks){
   let h=h1,first=true;
   w.blocks.forEach(b=>{
@@ -161,7 +170,7 @@ function pageHtml(){
  if(R==="text"){const t=texts.find(x=>x.slug===SL);return t?textHtml(t):"<p>Not found.</p>"}
  if(R==="about")return `<article class="about" lang="en"><h1>About</h1>${about.map(p=>`<p>${p}</p>`).join("")}<div class="contact-box"><h2 class="contact">Education</h2><p class="tight">MFA Candidate, Taipei National University of the Arts</p><p class="tight">BFA, National Taiwan University of Arts</p></div><div class="contact-box second"><h2 class="contact">Contact</h2><p class="tight"><a href="mailto:hello@chichenhuang.com">hello@chichenhuang.com</a></p></div></article>`;
  if(R==="404")return `<article><h1>Page not found</h1><p>This page does not exist. <a href="/">Return to the homepage</a> or see the <a href="/works/">works</a>.</p></article>`;
- return `<h1 class="sr">Chi-Chen Huang 黃琦蓁</h1><a class="home" href="/works/"><div class="flip"><div class="in">${pic("img/home.jpg",{cls:"ff",alt:"A person with a backpack walking at night toward a lit stone building",sizes:SZ.home,eager:true})}${pic("img/home2.jpg",{cls:"home-back",alt:"",hidden:true,sizes:SZ.home,eager:true,low:true})}</div></div></a>`;
+ return `<h1 class="sr">Chi-Chen Huang 黃琦蓁 — Visual Artist</h1><a class="home" href="/works/"><div class="flip"><div class="in">${pic("img/home.jpg",{cls:"ff",alt:"A person with a backpack walking at night toward a lit stone building",sizes:SZ.home,eager:true})}${pic("img/home2.jpg",{cls:"home-back",alt:"",hidden:true,sizes:SZ.home,eager:true,low:true})}</div></div></a>`;
 }
 
 /* ---------- boot ---------- */
@@ -172,3 +181,13 @@ if(R==="works"||R==="writing"){
  addEventListener("hashchange",re);
 }
 if(R==="work"&&!window.__PRERENDER){const w=works.find(x=>x.slug===SL);if(w&&w.book)mountBook(document.getElementById("fb"),w.book)}
+
+/* lightbox for photos marked class="zoom" (22 Belongings): click to enlarge, click / Esc to close */
+document.addEventListener("click",e=>{
+ const im=e.target.closest("img.zoom");if(!im)return;
+ const ss=im.getAttribute("srcset"),big=ss?ss.split(",").map(s=>s.trim().split(" ")[0]).pop():im.src;
+ const o=document.createElement("div");o.className="lb";o.setAttribute("role","dialog");o.setAttribute("aria-label","Enlarged image");o.tabIndex=-1;
+ o.innerHTML=`<img src="${big}" alt="${esc(im.alt)}">`;
+ const close=()=>{o.remove();document.removeEventListener("keydown",k);document.body.style.overflow=""},k=ev=>{if(ev.key==="Escape")close()};
+ o.onclick=close;document.addEventListener("keydown",k);document.body.style.overflow="hidden";document.body.appendChild(o);o.focus();
+});

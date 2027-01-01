@@ -48,6 +48,7 @@ The visual design is final. Do not alter colours, spacing, fonts, sizes, layout,
 - Phones, home page only: header top space 72 px (other pages 48 px); the home photo is `min(100%, 100vh − 214px)` so the page never scrolls. Footer icons have an invisible 6 px touch extension (`footer a::after`), visual size unchanged.
 - Works list: single column, max-width 560 px, gap 72 px (32 px mobile), images 4:3 cover-cropped with 6 px radius; portrait cover (Animal Guide) shown at original ratio, max-height 520 px; cover images with `coverBg` use `object-fit:contain` on that colour. Under each image: title + small `《中文》`; on hover (desktop) year · medium slide up, chevron drifts right.
 - Works page controls: segmented **By Series / By Year**, then a one-line, horizontally scrollable row (series, or years). Series: `以手掬水 Scooping Water`, `Notes on Nature`, `Independent Works`.
+- **Editorial layout (`ed` in `data.js`, currently only 22 Belongings):** wide view + the one and only caption + text → single close-up → two details side by side (`pair`, stacked one per row below 340 px) → closing wide view. Photo groups are 96 px apart (72 px on phones). Photos carry class `zoom` and open in a lightbox (click / Esc to close). Other works keep their own layouts; do not convert them unless asked. Each photo gets its own alt text via `details[]`.
 - Work page: stacked images (radius 2 px) with one-line captions `Title《中文》, year, medium, size`; paragraphs between images as defined by `blocks` / `mix` in `data.js`; pager `← Previous · All works · Next →`.
 - Thumbnail work pages (`slide:true`): 3-column (4-column if 4 images) thumbnails, 4:3 cover-cropped, 8 px gap, at the top of the page.
 - Home: centred square photo (max 400 px desktop) that flips in 3-D on hover (1.8 s) to the second photo; the thin wine-red email/Threads icons trace in on hover. About page has its own solid icon footer.
@@ -66,7 +67,7 @@ The visual design is final. Do not alter colours, spacing, fonts, sizes, layout,
 
 - Always use **trailing slashes**; canonical URLs are `https://chichenhuang.com/...` (https, no `www`).
 - **A slug is permanent.** Never rename or reuse a slug once published. Renaming a work's *title* does not change its slug. If a URL must ever change, keep the old URL alive with a redirect page (`<meta http-equiv="refresh">` + canonical to the new URL), and never leave a broken link.
-- Current slugs: `double-happiness`, `forest-at-play`, `good-things`, `coexistence`, `learning-to-write`, `sketchbook`, `the-book-of-earth`, `animal-guide`.
+- Current slugs: `double-happiness`, `22-belongings`, `forest-at-play`, `good-things`, `coexistence`, `learning-to-write`, `sketchbook`, `the-book-of-earth`, `animal-guide`.
 - Old single-page links (`/#work-N`, `#works-…`, `#about`, `#writing`, `#text-N`) are redirected by a small script in `index.html` (`LEGACY` list in `build.py` is frozen — never reorder it).
 
 ## 4. SEO rules (generated automatically by `build.py` — verify the output)
@@ -75,7 +76,7 @@ Every page gets: unique `<title>`, `<meta description>` (≤ 160 chars), canonic
 
 - Work title: `Title 中文 (year) — Chi-Chen Huang 黃琦蓁`. Both English and Chinese names of the artist and of every work must appear in title/alt/JSON-LD so both can be searched. Artist alternate names: 黃琦蓁, Chi Chen Huang, Chichen Huang, Huang Chi-Chen.
 - Work description: `Title《中文》, year. Medium. First paragraph…` trimmed to 160 chars.
-- Home page title / og:title / twitter:title / H1 is exactly `Chi-Chen Huang 黃琦蓁` (no "Visual Artist" suffix); the description retains the artist identity for search; Person data follows the current About introduction.
+- Home page title / og:title / twitter:title is exactly `Chi-Chen Huang 黃琦蓁` (no "Visual Artist" suffix); the description and Person data keep the artist description.
 - Work JSON-LD: `VisualArtwork` (name, alternateName zh, creator → `/#artist`, dateCreated, artMedium, width/height when `size` is `W × H cm`, ImageObject list, description, series via `isPartOf`) + `BreadcrumbList`. Home: `WebSite` + `Person`. Works: `CollectionPage` + `ItemList`. About: `ProfilePage`.
 - Social image per work: `img/og/<slug>.jpg`, 1200×630, the whole image (never cropped) on its average colour; home/works/about use `img/og/home.jpg`.
 - `sitemap.xml` lists every indexable page with `lastmod` (changes only when the page or its images change) and `image:image` entries per work. Empty/`noindex` pages (Writing while empty, 404) are excluded. `robots.txt` allows all, disallows `/_build/`, and points to the sitemap.
@@ -94,13 +95,21 @@ Every page gets: unique `<title>`, `<meta description>` (≤ 160 chars), canonic
 - CSS is inlined; the JS bundle is only included on pages that need it (Works, Writing, flipbook). Fonts: `preconnect` + `display=swap`.
 - Targets (mobile, PageSpeed Insights): LCP < 2.5 s, CLS ≈ 0, no render-blocking JS.
 
+
+## 5b. Image rights (ImageObject: copyrightNotice / license / acquireLicensePage)
+
+- Every `ImageObject` in the JSON-LD (works and texts) carries `copyrightNotice`, `license` (`https://chichenhuang.com/licensing/`) and `acquireLicensePage` (`https://chichenhuang.com/about/`, which lists hello@chichenhuang.com). Default notice, for images the artist owns: `© Chi-Chen Huang. All rights reserved.` (done in `imgobj()` in `build.py`).
+- **Never claim other people's rights.** Photos of another artist's work, exhibition documentation or third-party photographs must get an explicit line: in `data.js` add `copyright:"Artwork © <artist>. Photograph © <photographer>. All rights reserved."` to that figure (texts) — or extend the same mechanism for works. Ask the owner who took a photo / who owns the work if it is not stated.
+- The licensing statement page `/licensing/` is generated by `build.py` (`LICENSING_MAIN`), is in the sitemap, and every page has `<link rel="license" href="/licensing/">`. It is intentionally not in the navigation. Keep its wording in sync with the notice above.
+- Check after each build: open the page source of a new work / text and confirm the three fields appear on every image; re-test in Google's Rich Results Test / Search Console.
+
 ## 6. Procedure: add, modify or delete a work (ALWAYS do all of this)
 
 Before starting, read this file. Do **not** touch anything unrelated, and do not change the design.
 
 **Add a work**
 1. Put the master images in `img/` (JPG, sensible names, e.g. `abc1.jpg`). Run `python3 _build/images.py` → WebP sizes + manifest (thumbnails and high-quality versions).
-2. Add one object to `works` in `_build/data.js`: new permanent `slug`, `title`, `info` (year), `med`, `size`, `imgs`, `en` (paragraphs), `blocks`/`mix`/`slide`/`cover` as needed. Add its Chinese name to `zhOf`, and its series in `seriesOf` (series = `water` / `nature` / `indep`).
+2. Add one object to `works` in `_build/data.js`: new permanent `slug`, `title`, `info` (year, shown), optional `created` (`YYYY-MM`, used for JSON-LD `dateCreated`; works are sorted by `info`, ties keep the order in `data.js`), `med`, `size`, `imgs`, `en` (paragraphs), `blocks`/`mix`/`slide`/`cover` as needed. Add its Chinese name to `zhOf`, and its series in `seriesOf` (series = `water` / `nature` / `indep`).
 3. Run `python3 _build/build.py`. This creates `/works/<slug>/` with its own title, description, canonical, OG/Twitter tags, `img/og/<slug>.jpg`, VisualArtwork JSON-LD, alt text, and adds it to `sitemap.xml`. Year ordering (newest first) and series/year filters update automatically.
 4. Verify (section 7).
 
