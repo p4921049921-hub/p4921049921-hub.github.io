@@ -144,6 +144,13 @@ Texts live in the `texts` array of `_build/data.js`; each gets a real page at `/
 
 **Reading design (do not change without being asked):** Chinese text 15 px (17 px ≥ 701 px), line-height 1.95, column 34 em (≈ 34 characters per line), justified, no hyphenation, paragraph gap 1.5 em; title 22 px on desktop, 20 px on phones (may wrap to two lines); the title is the first element of the page, the photo follows under the date, date 13 px `#888`; epigraph indented with a 1 px `#ddd` rule, `#555`; photo full column width, 2 px radius, ratio untouched, lazy, centred `.cap`. Writing list: centred; optional small thumbnail (≤ 220 px wide, ratio kept), title (one line on phones) and date (13 px `#888`); no summary text.
 
+### 6c. Writing image captions (applies to ALL existing and future texts)
+- **Writing list (`/writing/`)**: show only the cover photo, the article title and the publication year-month. **Never** show any visible caption, photo credit or artwork information there.
+- **Inside the article**: every photo gets a small grey centred caption directly below it, in the form `Artist《Work》，攝影：photographer` (e.g. `蘇菲・卡爾《極度疼痛》，攝影：黃琦蓁`). Keep the text in `figures[].cap` (credit may be folded into `cap`, or kept in `figures[].credit`).
+- **Cover (`thumb`)**: chosen per article by the artist (Douleur exquise: the last photo, burgundy cover with ribbon). Its `alt` stays in the code.
+- **SEO / accessibility**: `alt` text, ImageObject `caption`, `copyrightNotice` and `license` remain in the HTML/JSON-LD but are never rendered as visible captions in the list.
+- Photos of other artists' work keep `figures[].copyright` (e.g. `Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved.`).
+
 ## 7. Verification checklist (every change)
 
 1. `build.py` finishes without errors; page count and sitemap URL count are as expected.

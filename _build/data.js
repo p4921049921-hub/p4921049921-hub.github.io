@@ -50,12 +50,12 @@ const texts=[
  {slug:"douleur-exquise-sophie-calle",lang:"zh-Hant",year:"2027",date:"2027.01",iso:"2027-01",
   title:"讀蘇菲・卡爾《極度疼痛》",
   summary:"閱讀蘇菲・卡爾《極度疼痛》，從逐漸褪去的文字與那條書籤帶，思考疼痛的消散與留存。",
-  thumb:{img:"img/douleur1.jpg",alt:"蘇菲・卡爾《極度疼痛》內頁局部：橘紅色的「DOULEUR」與倒數「J-50」"},
+  thumb:{img:"img/douleur4.jpg",alt:"蘇菲・卡爾《極度疼痛》書籍局部：酒紅色布面書封的一角，玫瑰紅的書籤帶垂落在深色木桌面上"},
   figures:[
-   {after:-1,img:"img/douleur1.jpg",alt:"蘇菲・卡爾《極度疼痛》內頁局部：橘紅色的「DOULEUR」與倒數「J-50」印在深橄欖色的頁面上",cap:"蘇菲・卡爾《極度疼痛》，局部",credit:"攝影：黃琦蓁",copyright:"Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved."},
-   {after:2,img:"img/douleur2.jpg",alt:"蘇菲・卡爾《極度疼痛》內頁局部：左頁黑底白字，上方是紅色撥盤電話；右頁白底文字，上方是洗手檯",cap:"蘇菲・卡爾《極度疼痛》，局部",credit:"攝影：黃琦蓁",copyright:"Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved."},
-   {after:5,img:"img/douleur3.jpg",alt:"蘇菲・卡爾《極度疼痛》內頁局部：黑色頁面上方的紅色撥盤電話照片，下方幾乎空白，左側有紅色數字「99」",cap:"蘇菲・卡爾《極度疼痛》，局部",credit:"攝影：黃琦蓁",copyright:"Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved."},
-   {after:9,img:"img/douleur4.jpg",alt:"蘇菲・卡爾《極度疼痛》書籍局部：酒紅色布面書封的一角，玫瑰紅的書籤帶垂落在深色木桌面上",cap:"蘇菲・卡爾《極度疼痛》，局部",credit:"攝影：黃琦蓁",copyright:"Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved."}
+   {after:-1,img:"img/douleur1.jpg",alt:"蘇菲・卡爾《極度疼痛》內頁局部：橘紅色的「DOULEUR」與倒數「J-50」印在深橄欖色的頁面上",cap:"蘇菲・卡爾《極度疼痛》，攝影：黃琦蓁",copyright:"Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved."},
+   {after:2,img:"img/douleur2.jpg",alt:"蘇菲・卡爾《極度疼痛》內頁局部：左頁黑底白字，上方是紅色撥盤電話；右頁白底文字，上方是洗手檯",cap:"蘇菲・卡爾《極度疼痛》，攝影：黃琦蓁",copyright:"Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved."},
+   {after:5,img:"img/douleur3.jpg",alt:"蘇菲・卡爾《極度疼痛》內頁局部：黑色頁面上方的紅色撥盤電話照片，下方幾乎空白，左側有紅色數字「99」",cap:"蘇菲・卡爾《極度疼痛》，攝影：黃琦蓁",copyright:"Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved."},
+   {after:9,img:"img/douleur4.jpg",alt:"蘇菲・卡爾《極度疼痛》書籍局部：酒紅色布面書封的一角，玫瑰紅的書籤帶垂落在深色木桌面上",cap:"蘇菲・卡爾《極度疼痛》，攝影：黃琦蓁",copyright:"Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved."}
   ],
   body:[
 "初次將蘇菲・卡爾（Sophie Calle）的《極度疼痛》握在手中時，或許是因為身為基督徒的緣故，書籍的裝幀使我產生了一種莫名的熟悉感，彷彿手中握著的是一本聖經，或某類宗教書籍。",
