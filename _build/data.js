@@ -1,4 +1,4 @@
-const writingYears=["2027","2026"];
+const writingYears=["2026"];
 const about=[
 "Chi-Chen Huang (b. 1996, Taiwan) works across fiber, image-making, installation, and books. Her practice attends to subtle traces of everyday life and the relationship between memory and time. Her recent work takes domestic spaces, family memories, and objects left behind by her grandfather as points of departure. Through drawing, sewing, and repetitive manual labor, she explores how memories persist, fade, and transform over time.",
 "Her practice also extends to the natural world, exploring organic materials and processes through experimentation and play. Alongside her artistic practice, she writes about art, reflecting on exhibitions, artworks, and experiences of looking."
@@ -25,7 +25,7 @@ ed:[{"i":[0],"cap":true,"p":[0,1]},{"i":[1]},{"i":[2,3],"pair":true},{"i":[4]}],
    epigraph/figures are optional; figures[].copyright = rights line for the ImageObject when the photo shows another artist's work; figures[].after (-1 = directly under the title and date) = index of the paragraph the photo follows. Text must stay verbatim. */
 const texts=[
  {slug:"landscape-and-us-wang-ya-hui-traveler",lang:"zh-Hant",year:"2026",date:"2026.12",iso:"2026-12",
-  title:"〈風景中的我們——王雅慧《旅行者》觀展札記〉",
+  title:"風景中的我們——王雅慧《旅行者》觀展札記",
   summary:"觀看王雅慧《二十億光年的孤獨》，在城市窗框的明滅之間，感受孤獨的逐漸消解。",
   thumb:{img:"img/ya-hui-wang-traveler.jpg",alt:"王雅慧《二十億光年的孤獨》（2009）：夜晚的城市公寓大樓與連成星象的光點"},
   epigraph:{t:"「面對二十億光年的孤獨，我不由自主地打了個噴嚏。」",by:"——谷川俊太郎〈二十億光年的孤獨〉"},
@@ -47,7 +47,7 @@ const texts=[
 "如同那些各自存在的星斗，我們皆擁有著獨屬於自己的位置與時間，卻也在不經意中參與著一個更為廣大的世界。",
 "也許今晚回到住處，當我再一次伸手按下開關點燃我的窗框時，在某個我所不知曉的他方，一幅風景也正因我的到來而有了些許變化。"
  ]},
- {slug:"douleur-exquise-sophie-calle",lang:"zh-Hant",year:"2027",date:"2027.01",iso:"2027-01",
+ {slug:"douleur-exquise-sophie-calle",lang:"zh-Hant",year:"2026",date:"2026.12",iso:"2026-12",
   title:"讀蘇菲・卡爾《極度疼痛》",
   summary:"閱讀蘇菲・卡爾《極度疼痛》，從逐漸褪去的文字與那條書籤帶，思考疼痛的消散與留存。",
   thumb:{img:"img/douleur1.jpg",alt:"蘇菲・卡爾《極度疼痛》內頁局部：橘紅色的「DOULEUR」與倒數「J-50」"},
