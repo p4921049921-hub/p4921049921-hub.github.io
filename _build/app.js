@@ -46,6 +46,7 @@ function pic(src,o={}){
 
 /* ---------- flipbook (Animal Guide) ---------- */
 let FB=null;
+const bookAlt=()=>{const b=works.find(x=>x.book);return b?altOf(b,"pages of the artist's book"):""};
 function mountBook(el,pages){
  el.parentNode.querySelectorAll(".fbc").forEach(x=>x.remove());
  const dual=true,N=pages.length;el.innerHTML="";el.className="fb "+(dual?"dual":"single");
@@ -57,8 +58,8 @@ function mountBook(el,pages){
   const eager=i<2,o={sizes:SZ.book,eager,drag:false,low:!eager&&false};
   const match=src.match(/(?:^|\/)ag\/p(\d+)\.jpg$/i);
   const parts=match&&agGrid[Number(match[1])];
-  if(!parts)return pic(src,{...o,alt:"Page "+(i+1)});
-  return `<div class="ag-aligned" role="img" aria-label="Page ${Number(match[1])-1}">${parts.map(([top,bottom,shift])=>pic(src,{...o,hidden:true,style:`clip-path:inset(${top}% 0 ${bottom}% 0);transform:translateY(${shift}%)`})).join("")}<span class="ag-folio" aria-hidden="true">-${Number(match[1])-1}-</span></div>`;
+  if(!parts)return pic(src,{...o,alt:`${bookAlt()}, page ${i+1}`});
+  return `<div class="ag-aligned" role="img" aria-label="${bookAlt()}, page ${Number(match[1])-1}">${parts.map(([top,bottom,shift])=>pic(src,{...o,hidden:true,style:`clip-path:inset(${top}% 0 ${bottom}% 0);transform:translateY(${shift}%)`})).join("")}<span class="ag-folio" aria-hidden="true">-${Number(match[1])-1}-</span></div>`;
  };
  let max,els=[],filled=[];
  const bk=document.createElement("div");bk.className="bk";el.appendChild(bk);max=N%2?Math.ceil(N/2)-1:N/2;
@@ -85,7 +86,8 @@ addEventListener("keydown",e=>{if(!FB||!document.body.contains(FB.el))return;if(
 /* ---------- helpers ---------- */
 const zs=t=>t.replace(/([\u3400-\u9fff]+)/g,'<span class="zhs">$1</span>');
 const zt=w=>zhOf[w.title]?`<span class="zt">《${zhOf[w.title]}》</span>`:"";
-const altOf=w=>`${w.title}${zhOf[w.title]?" "+zhOf[w.title]:""}, ${w.info||""}, by Chi-Chen Huang 黃琦蓁`;
+/* alt text = Title (zh) (year) by Chi-Chen Huang (黃琦蓁) — what the photo shows (w.descs[k]); keep in sync with build.py altfor() */
+const altOf=(w,d)=>`${w.title}${zhOf[w.title]?" "+zhOf[w.title]:""}${w.info?` (${w.info})`:""} by Chi-Chen Huang (黃琦蓁)${d?` — ${d}`:""}`;
 const capOf=(w,k)=>w.caps&&w.caps[k]!==undefined?w.caps[k]:w.full;
 const cp=t=>`<p class="cap">${t}</p>`;
 const label=w=>w.title+zt(w)+(w.info?", "+w.info:"");
@@ -94,7 +96,7 @@ const years=list=>[...new Set(list.filter(Boolean))].sort().reverse();
 const fig=(w,idx)=>{
  const eager=idx<2,src=w.cover||w.imgs[0];
  const st=w.portrait?"aspect-ratio:auto;width:auto;max-width:100%;max-height:520px;margin:0 auto":w.cover?`object-fit:contain;background:${w.coverBg||"#ebf7ed"}`:"";
- return `<a href="${wurl(w)}">${pic(src,{alt:altOf(w),sizes:w.portrait?SZ.listP:SZ.list,max:1200,eager,style:st})}<div class="capr"><div class="work-caption"><span class="work-title">${zs(w.title)}${zt(w)}</span><span class="work-meta">${[w.info,w.med].filter(Boolean).join(" · ")}</span></div><span class="work-more" aria-hidden="true"><span class="work-chevron">›</span></span></div></a>`};
+ return `<a href="${wurl(w)}">${pic(src,{alt:altOf(w,w.cdesc||(w.descs&&w.descs[0])),sizes:w.portrait?SZ.listP:SZ.list,max:1200,eager,style:st})}<div class="capr"><div class="work-caption"><span class="work-title">${zs(w.title)}${zt(w)}</span><span class="work-meta">${[w.info,w.med].filter(Boolean).join(" · ")}</span></div><span class="work-more" aria-hidden="true"><span class="work-chevron">›</span></span></div></a>`};
 
 /* ---------- Works list (filter lives in the #hash) ---------- */
 function worksHtml(){
@@ -119,18 +121,18 @@ const para=a=>a.map(t=>`<p>${t}</p>`).join("");
 function workHtml(w){
  const i=works.indexOf(w),p=works[(i+works.length-1)%works.length],q=works[(i+1)%works.length];
  const pager=`<div class="pager"><a href="${wurl(p)}">← Previous</a><a href="/works/">All works</a><a href="${wurl(q)}">Next →</a></div>`;
- const alt=altOf(w),h1=`<h1 class="sr">${w.title}${zhOf[w.title]?" "+zhOf[w.title]:""}${w.info?" ("+w.info+")":""} — Chi-Chen Huang 黃琦蓁</h1>`;
+ const alt=altOf(w),AD=k=>altOf(w,w.descs&&w.descs[k]),h1=`<h1 class="sr">${w.title}${zhOf[w.title]?" "+zhOf[w.title]:""}${w.info?" ("+w.info+")":""} — Chi-Chen Huang 黃琦蓁</h1>`;
  FIRST=true;
- const big=(k,first)=>pic(w.imgs[k],{alt,sizes:SZ.work,eager:first});
+ const big=(k,first)=>pic(w.imgs[k],{alt:AD(k),sizes:SZ.work,eager:first});
  if(w.book){
   // flipbook is mounted by script; the photo below the text is a normal image
-  return h1+`<div class="fb" id="fb"></div>${cp(w.full)}<article class="about-work mix"><div lang="en">${para(w.en)}</div></article>${w.photo?`<div class="stack ph">${pic(w.photo,{alt,sizes:SZ.ph})}</div>${cp(w.full)}`:""}`+pager}
+  return h1+`<div class="fb" id="fb"></div>${cp(w.full)}<article class="about-work mix"><div lang="en">${para(w.en)}</div></article>${w.photo?`<div class="stack ph">${pic(w.photo,{alt:altOf(w,w.pdesc),sizes:SZ.ph})}</div>${cp(w.full)}`:""}`+pager}
  if(w.slide){
   const t4=w.imgs.length===4;
-  return h1+`<div class="thumbs${t4?" t4":""}">${w.imgs.map((x,k)=>pic(x,{alt,sizes:t4?SZ.t4:SZ.t3,eager:k<2})).join("")}</div>${cp(w.full)}<article class="about-work"><div lang="en">${para(w.en)}</div></article>`+pager}
+  return h1+`<div class="thumbs${t4?" t4":""}">${w.imgs.map((x,k)=>pic(x,{alt:AD(k),sizes:t4?SZ.t4:SZ.t3,eager:k<2})).join("")}</div>${cp(w.full)}<article class="about-work"><div lang="en">${para(w.en)}</div></article>`+pager}
  if(w.ed){
   // editorial layout (22 Belongings): wide view + caption once + text, close-up, side-by-side details, closing wide view; photos open in a lightbox
-  const Z=w.zoom?"zoom":"",A=k=>w.details?`${alt} — ${w.details[k]}`:alt;let h=h1;
+  const Z=w.zoom?"zoom":"",A=AD;let h=h1;
   w.ed.forEach((b,n)=>{
    h+=b.pair?`<div class="edpair">${b.i.map(k=>pic(w.imgs[k],{alt:A(k),sizes:SZ.edhalf,cls:Z})).join("")}</div>`:`<div class="edone">${pic(w.imgs[b.i[0]],{alt:A(b.i[0]),sizes:SZ.work,eager:n===0,cls:Z})}</div>`;
    if(b.cap)h+=cp(b.cap===true?w.full:b.cap);
@@ -141,12 +143,12 @@ function workHtml(w){
   w.blocks.forEach(b=>{
    h+=b.i.map(k=>{const f=first;first=false;return `<div class="stack">${big(k,f)}</div>${cp(capOf(w,k))}`}).join("");
    if(b.p.length)h+=`<article class="about-work mix"><div lang="en">${b.p.map(k=>`<p>${w.en[k]}</p>`).join("")}</div></article>`;
-   if(b.g)h+=`<div class="thumbs t4">${b.g.map(k=>pic(w.imgs[k],{alt,sizes:SZ.t4})).join("")}</div>${cp(w.gcap)}`});
+   if(b.g)h+=`<div class="thumbs t4">${b.g.map(k=>pic(w.imgs[k],{alt:AD(k),sizes:SZ.t4})).join("")}</div>${cp(w.gcap)}`});
   if(w.ack)h+=`<article class="about-work ack"><div lang="en"><h3>${w.ack.h}</h3><p>${w.ack.t}</p></div></article>`;
   return h+pager}
  if(w.mix){
   const cuts=w.mix;let h=h1,first=true;
-  const vid=()=>`<div class="stack vb"><video src="/${w.vid}" poster="/${w.poster}" width="${IM[w.poster][0]}" height="${IM[w.poster][1]}" controls playsinline preload="none"></video></div>${cp(w.vcap)}`;
+  const vid=()=>`<div class="stack vb"><video src="/${w.vid}" poster="/${w.poster}" width="${IM[w.poster][0]}" height="${IM[w.poster][1]}" controls playsinline preload="none" aria-label="Video documentation of ${w.title} (${w.info}) by Chi-Chen Huang (黃琦蓁)"></video></div>${cp(w.vcap)}`;
   cuts.forEach((c,j)=>{const end=cuts[j+1]??w.en.length;
    if(!(w.endImg&&j===cuts.length-1)){const f=first;first=false;h+=`<div class="stack">${big(j,f)}</div>${cp(capOf(w,j))}`}
    h+=`<article class="about-work mix"><div lang="en">${para(w.en.slice(c,end))}</div></article>`;

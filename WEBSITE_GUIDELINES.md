@@ -114,6 +114,15 @@ Four caption kinds only; all small grey centred text, English only (no Chinese t
 In `data.js` each work has `full` (whole-work caption). Per-image overrides go in `caps:{imageIndex:"text"}`; a group of thumbnails shares `gcap`. Single pieces of a series (Coexistence) carry their own real size. If a photo cannot be classified (whole / single piece / detail), ask the artist — do not guess. `med`/`size` (Works list, JSON-LD, meta description) are separate from `full`.
 The Book of the Earth uses the tight editorial layout (`ed` + `tight:true`): one large photo, a pair below (original 3:2 ratio, no crop), text afterwards. Only 22 Belongings (`zoom:true`) has the lightbox.
 
+## 5d. Image SEO (Google Images) — do not lose when editing
+
+- **Alt text** (invisible, generated): `Title 中文 (year) by Chi-Chen Huang (黃琦蓁) — what the photo shows`. The description comes from `descs[k]` in `data.js` (one entry per `imgs[k]`; `cdesc` = list cover, `pdesc` = extra photo). **Every new work must get `descs`** (describe what is visible; "detail of…", "installation view…", "making process: …"). `altOf()` in `app.js` and `altfor()/workalt()` in `build.py` must stay identical.
+- **Structured data**: VisualArtwork (creator = full Person node with `@id`, `alternateName` 黃琦蓁, `url`; keywords), each ImageObject has `@id`, `name/caption/description` (= alt), `thumbnailUrl`, `about`/`isPartOf` → its artwork, plus the rights fields of 5b. Person (`#artist`) is on Home/About; `/works/` lists all artworks with images.
+- **sitemap.xml**: every work image, flipbook page, cover (also listed on `/works/`), writing figure and the home image; `image:title` = alt text.
+- **robots.txt**: everything allowed incl. `Googlebot-Image` → `/img/`; only `/_build/` is disallowed. No `noindex` on any content page (only 404).
+- **Self-check**: `build.py` ends with `seo_check()`; it stops the build if a sitemap/`<img>` file is missing, an alt is empty or lacks the artist name on work pages, or a JSON-LD caption differs from the page alt.
+- Nothing here changes what visitors see (no visible labels).
+
 ## 6. Procedure: add, modify or delete a work (ALWAYS do all of this)
 
 Before starting, read this file. Do **not** touch anything unrelated, and do not change the design.

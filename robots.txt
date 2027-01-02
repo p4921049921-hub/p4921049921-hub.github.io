@@ -2,4 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /_build/
 
+User-agent: Googlebot-Image
+Allow: /
+Allow: /img/
+Disallow: /_build/
+
 Sitemap: https://chichenhuang.com/sitemap.xml

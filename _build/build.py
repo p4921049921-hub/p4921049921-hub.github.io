@@ -91,14 +91,22 @@ def absimg(src): return f"{SITE}/{src}"
 LICENSE_URL=f"{SITE}/licensing/"          # rights statement page (built below)
 ACQUIRE_URL=f"{SITE}/about/"              # About page: contact hello@chichenhuang.com
 OWN_NOTICE="© Chi-Chen Huang. All rights reserved."
-def imgobj(src,cap=None,notice=None):
+CREATOR={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang","alternateName":["黃琦蓁","Chi Chen Huang"],"url":SITE+"/"}
+def altfor(w,d=None):
+    """Same string as altOf() in app.js (keep in sync; verified against the built HTML at the end of the build)."""
+    zh=zhOf.get(w["title"])
+    return f"{w['title']}{' '+zh if zh else ''}{' ('+w['info']+')' if w.get('info') else ''} by Chi-Chen Huang (黃琦蓁)"+(f" — {d}" if d else "")
+def thumb400(src):
+    base=src[:-4]; return f"{SITE}/{base}-400.webp" if os.path.exists(f"{base}-400.webp") else absimg(src)
+def imgobj(src,cap=None,notice=None,about=None):
     """ImageObject with rights data. Default = Chi-Chen Huang's own image. For images that show other
     artists' work or third-party photos pass an explicit `notice` (see data.js figure.copyright)."""
     W,H,_=IM[src]
-    o={"@type":"ImageObject","url":absimg(src),"contentUrl":absimg(src),"width":W,"height":H}
-    if cap: o["caption"]=cap
+    o={"@type":"ImageObject","@id":absimg(src)+"#image","url":absimg(src),"contentUrl":absimg(src),"encodingFormat":"image/jpeg","width":W,"height":H,"thumbnailUrl":thumb400(src)}
+    if cap: o["caption"]=cap; o["name"]=cap; o["description"]=cap
+    if about: o["about"]={"@id":about}; o["isPartOf"]={"@id":about}
     o["copyrightNotice"]=notice or OWN_NOTICE
-    if not notice: o["copyrightHolder"]={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang"}; o["creator"]={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang"}; o["creditText"]="Chi-Chen Huang"
+    if not notice: o["copyrightHolder"]=dict(CREATOR); o["creator"]=dict(CREATOR); o["creditText"]="Chi-Chen Huang"
     o["license"]=LICENSE_URL
     o["acquireLicensePage"]=ACQUIRE_URL
     return o
@@ -112,7 +120,7 @@ PERSON={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang","altern
  "description":"Chi-Chen Huang (黃琦蓁, b. 1996, Taiwan) is a visual artist whose practice moves between fiber, image-making, objects, installation, and books.",
  "birthDate":"1996","nationality":{"@type":"Country","name":"Taiwan"},
  "knowsAbout":["Contemporary art","Fiber art","Installation art","Artists' books","Drawing","Sewing"],
- "email":EMAIL,"sameAs":[THREADS],
+ "email":EMAIL,"sameAs":[THREADS],"mainEntityOfPage":f"{SITE}/about/",
  "alumniOf":[{"@type":"CollegeOrUniversity","name":"Taipei National University of the Arts","alternateName":"國立臺北藝術大學"},{"@type":"CollegeOrUniversity","name":"National Taiwan University of Arts","alternateName":"國立臺灣藝術大學"}],
  "workLocation":{"@type":"Place","name":"Taipei, Taiwan"}}
 PREF={"@id":f"{SITE}/#artist"}
@@ -139,7 +147,7 @@ meta={}   # url -> dict(title, desc, og, ogalt, jsonld[], robots, canon, type)
 home_desc="Portfolio of Chi-Chen Huang 黃琦蓁, a Taiwanese visual artist (b. 1996) working across fiber, image-making, objects, installation and books."
 meta["/"]=dict(title=NAME,desc=home_desc,og=og_image("home","img/home.jpg"),ogalt="A person with a backpack walking at night toward a lit stone building",
  ld=[{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":f"{SITE}/#website","url":SITE+"/","name":NAME,"alternateName":["Chi-Chen Huang","黃琦蓁"],"inLanguage":["en","zh-Hant"],"publisher":PREF,"author":PREF},PERSON]}])
-works_list=[{"@type":"ListItem","position":i+1,"url":f"{SITE}/works/{w['slug']}/","name":w["title"]+(f" {zhOf[w['title']]}" if w["title"] in zhOf else "")} for i,w in enumerate(works)]
+works_list=[{"@type":"ListItem","position":i+1,"url":f"{SITE}/works/{w['slug']}/","name":w["title"]+(f" {zhOf[w['title']]}" if w["title"] in zhOf else ""),"image":absimg(w.get("cover") or w["imgs"][0])} for i,w in enumerate(works)]
 meta["/works/"]=dict(title=f"Works — {NAME}",desc="Selected works by Chi-Chen Huang 黃琦蓁: installations, textile and fiber works, photographs, drawings and artist's books, 2024–2026.",
  og=meta["/"]["og"],ogalt=meta["/"]["ogalt"],
  ld=[{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":f"{SITE}/works/#page","url":f"{SITE}/works/","name":f"Works — {NAME}","isPartOf":{"@id":f"{SITE}/#website"},"about":PREF,"mainEntity":{"@type":"ItemList","itemListElement":works_list}},crumbs([("Home","/"),("Works","/works/")])]}])
@@ -150,6 +158,13 @@ meta["/writing/"]=dict(title=f"Writing — {NAME}",desc=f"Writing by {NAME}.",og
 meta["/licensing/"]=dict(title=f"Image Licensing — {NAME}",desc="Copyright and licensing information for images on chichenhuang.com. All rights reserved; license requests: hello@chichenhuang.com.",og=meta["/"]["og"],ogalt=meta["/"]["ogalt"],
  ld=[{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":f"{SITE}/licensing/#page","url":f"{SITE}/licensing/","name":"Image Licensing","isPartOf":{"@id":f"{SITE}/#website"},"about":PREF},crumbs([("Home","/"),("Image Licensing","/licensing/")])]}])
 meta["/404.html"]=dict(title=f"Page not found — {NAME}",desc="",og=meta["/"]["og"],ogalt=meta["/"]["ogalt"],ld=[],robots="noindex,follow",nocanon=True)
+def workalt(w,s):
+    """alt/caption string of image s of work w (matches app.js: cover, descs[k], photo)."""
+    if s==w.get("cover") and s not in w["imgs"]: return altfor(w,w.get("cdesc"))
+    if s==w.get("photo") and s not in w["imgs"]: return altfor(w,w.get("pdesc"))
+    k=w["imgs"].index(s); ds=w.get("descs") or []
+    if s==w.get("cover") and w.get("cdesc"): return altfor(w,w["cdesc"])
+    return altfor(w,ds[k] if k<len(ds) else None)
 for i,w in enumerate(works):
     url=f"/works/{w['slug']}/";zh=zhOf.get(w["title"])
     full=w["title"]+(f" {zh}" if zh else "")
@@ -159,12 +174,13 @@ for i,w in enumerate(works):
     cap=f"{full}, {w.get('info','')}, by Chi-Chen Huang 黃琦蓁".replace(", ,",",")
     ogsrc=w.get("cover") or w["imgs"][0]
     og=og_image(w["slug"],ogsrc)
-    art={"@type":"VisualArtwork","@id":f"{SITE}{url}#artwork","url":SITE+url,"name":w["title"],"creator":{**PREF,"name":"Chi-Chen Huang"},
-         "inLanguage":"en","image":[imgobj(s,cap) for s in workimgs(w)],"isPartOf":{"@id":f"{SITE}/works/#page"},
+    art={"@type":"VisualArtwork","@id":f"{SITE}{url}#artwork","url":SITE+url,"name":w["title"],"creator":dict(CREATOR),
+         "inLanguage":"en","image":[imgobj(s,workalt(w,s),None,f"{SITE}{url}#artwork") for s in workimgs(w)],"thumbnailUrl":thumb400(ogsrc),"isPartOf":{"@id":f"{SITE}/works/#page"},
          "mainEntityOfPage":SITE+url}
     if zh: art["alternateName"]=[zh,full]
     if w.get("info"): art["dateCreated"]=w.get("created") or w["info"]
-    art["copyrightNotice"]=OWN_NOTICE; art["copyrightHolder"]={"@type":"Person","@id":f"{SITE}/#artist","name":"Chi-Chen Huang"}
+    art["copyrightNotice"]=OWN_NOTICE; art["copyrightHolder"]=dict(CREATOR)
+    art["keywords"]=[x for x in [w["title"],zh,"Chi-Chen Huang","黃琦蓁","Chi Chen Huang","contemporary art","artwork",w.get("med")] if x]
     art["license"]=LICENSE_URL; art["acquireLicensePage"]=ACQUIRE_URL
     if w.get("med"): art["artMedium"]=w["med"]; art["artform"]="Artwork"
     art.update(size_dim(w.get("size")))
@@ -182,7 +198,7 @@ for t in texts:
     ogalt=f["alt"] if f else meta["/"]["ogalt"]
     desc=trim(t.get("summary") or body,160)
     art={"@type":"Article","@id":f"{SITE}{url}#article","headline":ttl,"name":ttl,"description":desc,"url":SITE+url,"mainEntityOfPage":SITE+url,
-         "author":{**PREF,"name":"Chi-Chen Huang"},"publisher":PREF,"inLanguage":t.get("lang","en"),"isPartOf":{"@id":f"{SITE}/#website"},
+         "author":dict(CREATOR),"publisher":PREF,"inLanguage":t.get("lang","en"),"isPartOf":{"@id":f"{SITE}/#website"},
          "datePublished":t.get("iso") or t.get("year"),"dateModified":t.get("iso") or t.get("year"),"articleSection":"Writing","wordCount":len(re.sub(r"\s","",body))}
     ios=[]
     for g in fs:
@@ -280,16 +296,48 @@ for url in sitemap_urls:
     sm.append(f'<url><loc>{SITE}{url}</loc><lastmod>{reg[url]["date"]}</lastmod><changefreq>monthly</changefreq><priority>{prio.get(url,"0.8")}</priority>')
     w=wmap.get(url)
     if w:
-        for s in workimgs(w):
-            sm.append(f'<image:image><image:loc>{absimg(s)}</image:loc><image:title>{esc(w["title"]+(" "+zhOf[w["title"]] if w["title"] in zhOf else ""))}</image:title></image:image>')
+        for s in workimgs(w)+[p for p in (w.get("book") or []) if p not in workimgs(w)]:
+            sm.append(f'<image:image><image:loc>{absimg(s)}</image:loc><image:title>{esc(workalt(w,s) if s in workimgs(w) else altfor(w,"page of the artist\'s book"))}</image:title></image:image>')
     elif url in tmap and tmap[url].get("figures"):
       for f in tmap[url]["figures"]:
-        sm.append(f'<image:image><image:loc>{absimg(f["img"])}</image:loc><image:title>{esc(f["cap"])}</image:title></image:image>')
+        sm.append(f'<image:image><image:loc>{absimg(f["img"])}</image:loc><image:title>{esc(f["alt"])}</image:title></image:image>')
+    elif url=="/works/":
+        for w2 in works:
+            s=w2.get("cover") or w2["imgs"][0]; sm.append(f'<image:image><image:loc>{absimg(s)}</image:loc><image:title>{esc(workalt(w2,s))}</image:title></image:image>')
     elif url=="/": sm.append(f'<image:image><image:loc>{absimg("img/home.jpg")}</image:loc></image:image>')
     sm.append('</url>')
 sm.append('</urlset>')
 wr("sitemap.xml","\n".join(sm)+"\n")
-wr("robots.txt",f"User-agent: *\nAllow: /\nDisallow: /_build/\n\nSitemap: {SITE}/sitemap.xml\n")
+wr("robots.txt",f"User-agent: *\nAllow: /\nDisallow: /_build/\n\nUser-agent: Googlebot-Image\nAllow: /\nAllow: /img/\nDisallow: /_build/\n\nSitemap: {SITE}/sitemap.xml\n")
 wr("CNAME","chichenhuang.com\n")
 wr(".nojekyll","")
 print("built",len(pages),"pages; sitemap",len(sitemap_urls),"urls; app.js v",V)
+
+# ---------- SEO self-check (fails the build if image SEO regresses) ----------
+def seo_check():
+    errs=[]
+    for f in sm_imgs:
+        p=f.replace(SITE+"/","")
+        if not os.path.exists(p): errs.append("sitemap image missing on disk: "+p)
+    for root,_,files in os.walk("."):
+        if root.startswith(("./_build","./.git","./img")): continue
+        for fn in files:
+            if not fn.endswith(".html"): continue
+            h=open(os.path.join(root,fn),encoding="utf-8").read()
+            if fn=="404.html": continue
+            for m in re.finditer(r"<img\b[^>]*>",h):
+                t=m.group(0); s=re.search(r' src="(/[^"]+)"',t); al=re.search(r' alt="([^"]*)"',t)
+                if s and s.group(1).startswith("/img/") and not os.path.exists(s.group(1)[1:]): errs.append(f"{root}: missing file {s.group(1)}")
+                if s and not al: errs.append(f"{root}: img without alt {s.group(1)}")
+                if s and al and not al.group(1).strip() and "/img/" in s.group(1) and "home2" not in s.group(1): errs.append(f"{root}: empty alt {s.group(1)}")
+                if s and al and "/works/" in root and "Chi-Chen Huang" not in al.group(1): errs.append(f"{root}: alt lacks artist name {s.group(1)}")
+    for u,mt in meta.items():
+        if u.startswith("/works/") and u!="/works/" and u!="/works/animal-guide/":   # flipbook pages are mounted by script
+            blob=json.dumps(mt["ld"],ensure_ascii=False); h=open(u.strip("/")+"/index.html",encoding="utf-8").read()
+            for cap in re.findall(r'"caption": "((?:[^"\\]|\\.)*)"',blob):
+                if cap not in [html.unescape(x) for x in re.findall(r' alt="([^"]*)"',h)]+[html.unescape(x) for x in re.findall(r'aria-label="([^"]*)"',h)] and "page of" not in cap:
+                    errs.append(f"{u}: JSON-LD caption not found as alt: {cap[:60]}")
+    if errs: print("\n".join(errs[:40])); sys.exit("SEO check failed: %d problems"%len(errs))
+    print("SEO check OK: %d sitemap images, alt + JSON-LD consistent"%len(sm_imgs))
+sm_imgs=sorted(set(re.findall(r"<image:loc>([^<]+)</image:loc>","\n".join(sm))))
+seo_check()
