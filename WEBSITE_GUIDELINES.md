@@ -147,7 +147,7 @@ Texts live in the `texts` array of `_build/data.js`; each gets a real page at `/
 ### 6c. Writing image captions (applies to ALL existing and future texts)
 - **Writing list (`/writing/`)**: show only the cover photo, the article title and the publication year-month. **Never** show any visible caption, photo credit or artwork information there.
 - **Inside the article**: every photo gets a small grey centred caption directly below it, in the form `Artist《Work》，攝影：photographer` (e.g. `蘇菲・卡爾《極度疼痛》，攝影：黃琦蓁`). Keep the text in `figures[].cap` (credit may be folded into `cap`, or kept in `figures[].credit`).
-- **Cover (`thumb`)**: chosen per article by the artist (Douleur exquise: the last photo, burgundy cover with ribbon). Its `alt` stays in the code.
+- **Cover (`thumb`)**: chosen per article by the artist (Douleur exquise: the first photo, DOULEUR J-50). Its `alt` stays in the code.
 - **SEO / accessibility**: `alt` text, ImageObject `caption`, `copyrightNotice` and `license` remain in the HTML/JSON-LD but are never rendered as visible captions in the list.
 - Photos of other artists' work keep `figures[].copyright` (e.g. `Artwork © Sophie Calle. Photograph © Chi-Chen Huang. All rights reserved.`).
 
