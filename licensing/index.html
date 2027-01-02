@@ -221,6 +221,18 @@ img.zoom{cursor:zoom-in}
 .lb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0}
 @media(max-width:700px){.ed .edone,.ed .edpair{margin-top:72px}.ed+.pager{margin-top:72px}.ed .edpair{gap:12px}}
 @media(max-width:339px){.ed .edpair{grid-template-columns:1fr;gap:48px}}
+
+/* tight editorial (The Book of the Earth): one large photo, a pair below, original ratios */
+.ed.tight .edone,.ed.tight .edpair{margin-top:28px}
+.ed.tight>h1+.edone{margin-top:0}
+.ed.tight .edpair{gap:8px}
+.ed .edpair+.cap{margin-top:10px}
+.ed.tight+.about-work{margin-top:32px}
+.cap+.thumbs{margin-top:56px}
+@media(max-width:700px){.ed.tight .edone,.ed.tight .edpair{margin-top:20px}.cap+.thumbs{margin-top:40px}}
+/* Forest at Play: spacing where the removed process paragraphs used to separate photos */
+body[data-slug="forest-at-play"] .cap+.stack{margin-top:56px}
+@media(max-width:700px){body[data-slug="forest-at-play"] .cap+.stack{margin-top:44px}}
 </style></head><body data-r="licensing" data-pre>
 <header>
 <a class="name" href="/">CHI CHEN HUANG <span lang="zh-Hant">黃琦蓁</span></a>

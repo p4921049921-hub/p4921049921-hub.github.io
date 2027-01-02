@@ -193,7 +193,7 @@ for t in texts:
     meta[url]=dict(title=f"{ttl} — {NAME}",desc=desc,og=og,ogalt=ogalt,
       ld=[{"@context":"https://schema.org","@graph":[art,crumbs([("Home","/"),("Writing","/writing/"),(ttl,url)])]}])
 if texts:
-    meta["/writing/"]["desc"]=f"Writing by {NAME} 黃琦蓁: "+"、".join(strip(t["title"]) for t in texts)
+    meta["/writing/"]["desc"]=f"Writing by {NAME}: "+"、".join(strip(t["title"]) for t in texts)
     meta["/writing/"]["desc"]=trim(meta["/writing/"]["desc"],160)
 
 # ---------- page shell ----------
@@ -239,7 +239,7 @@ def build(url,d):
     if mm:
         t=mm.group(0); ss=re.search(r' srcset="([^"]+)"',t); sz=re.search(r' sizes="([^"]+)"',t); sr=re.search(r' src="([^"]+)"',t)
         if ss: pre=f'<link rel="preload" as="image" href="{sr.group(1)}" imagesrcset="{ss.group(1)}" imagesizes="{sz.group(1)}" fetchpriority="high">'
-    needjs = r in("works","writing") or (r=="work" and ('<div class="fb" id="fb">' in m or 'class="ed"' in m))
+    needjs = r in("works","writing") or (r=="work" and ('<div class="fb" id="fb">' in m or ('class="ed"' in m and 'class="zoom"' in m)))
     sec=SECTION.get(r,"")
     nav="".join(f'<a href="{u}"{" class=\"on\"" if u==sec else ""}>{n}</a>' for n,u in(("Works","/works/"),("Writing","/writing/"),("About","/about/")))
     foot=FOOT_ABOUT if r=="about" else (FOOT_HOME if r in("home","404") else "")

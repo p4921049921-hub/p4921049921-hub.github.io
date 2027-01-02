@@ -1,62 +1,66 @@
 {
  "/": {
-  "sig": "591e150afec14340138f3e1c6068b76c",
+  "sig": "e3d69b2077ab3e5718b0fca1ba3f412c",
   "date": "2027-01-01"
  },
  "/works/": {
-  "sig": "e8cdfd921f8f590dd44e3263ee4e3c5c",
+  "sig": "febac80b966314d294d693d87e794bf8",
   "date": "2027-01-01"
  },
  "/about/": {
-  "sig": "774523fb5c9b1b61edb95a317056886c",
-  "date": "2027-01-01"
+  "sig": "9e9e08b0c35ebfc6dce8dbce177bf43a",
+  "date": "2027-01-02"
  },
  "/works/double-happiness/": {
-  "sig": "d73956b52375093c9c17f750fefe08bc",
+  "sig": "1b251e4dd40210486066966777d4bb6b",
   "date": "2027-01-01"
  },
  "/works/forest-at-play/": {
-  "sig": "60610ffa9acaed82d023047d911f01b1",
+  "sig": "2920a93486b9eeda8a82c49990788115",
   "date": "2027-01-01"
  },
  "/works/good-things/": {
-  "sig": "1dbd4749f5f7723a6bdcf085180cb91a",
+  "sig": "8889081a7abe6d325c40ca4b8e831786",
   "date": "2027-01-01"
  },
  "/works/coexistence/": {
-  "sig": "4f323d8199540641350b5976890505ed",
+  "sig": "c76811141db4e996c302ab35116ed197",
   "date": "2027-01-01"
  },
  "/works/learning-to-write/": {
-  "sig": "0a1214286d936b9e81b36e74e3ea2e75",
+  "sig": "ada895c01786a13e74e3055970410221",
   "date": "2027-01-01"
  },
  "/works/sketchbook/": {
-  "sig": "3b3be31afc2aabe744053685f3409a9a",
+  "sig": "45c1939d17b03ae02d1d9db007795e8e",
   "date": "2027-01-01"
  },
  "/works/the-book-of-earth/": {
-  "sig": "b063cea049dafbc8c82e396eb8b3032c",
+  "sig": "16093273673da0721e96629a0c085bc6",
   "date": "2027-01-01"
  },
  "/works/animal-guide/": {
-  "sig": "043208f5799b4dfc0a8eade751e18c98",
+  "sig": "238d57fef03e904cac9f32539f078f2b",
   "date": "2027-01-01"
  },
  "/writing/": {
-  "sig": "3edac5ca183921e31b873e11de3ab2db",
-  "date": "2027-01-01"
+  "sig": "090ee3281217c29cef151bbcc2c96009",
+  "date": "2027-01-02"
  },
  "/writing/landscape-and-us-wang-ya-hui-traveler/": {
-  "sig": "845b830830c5a92e216a2f8ab5e3d8e7",
+  "sig": "d89d2f16d39be8e8a5033ebf0811f6d0",
   "date": "2027-01-01"
  },
  "/works/22-belongings/": {
-  "sig": "79d31a56ddbd8c15af9457851904abc9",
+  "sig": "2fb5a67207b931e81a928ab0b084b482",
   "date": "2027-01-01"
  },
  "/licensing/": {
-  "sig": "a1460cb9227f0e83ec847c3599f8156f",
+  "sig": "d89664648e1f8394da8522fb0ccf8b81",
   "date": "2027-01-01"
+ },
+ "/writing/douleur-exquise-sophie-calle/": {
+  "sig": "501a97d440825e1aae47f4b8f47cca5b",
+  "date": "2027-01-02"
  }
 }

@@ -5,9 +5,9 @@
 </url>
 <url><loc>https://chichenhuang.com/works/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
 </url>
-<url><loc>https://chichenhuang.com/about/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+<url><loc>https://chichenhuang.com/about/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
 </url>
-<url><loc>https://chichenhuang.com/writing/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<url><loc>https://chichenhuang.com/writing/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 </url>
 <url><loc>https://chichenhuang.com/works/double-happiness/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/xi1.jpg</image:loc><image:title>Double Happiness 喜 喜</image:title></image:image>
@@ -58,13 +58,19 @@
 <image:image><image:loc>https://chichenhuang.com/img/work4.jpg</image:loc><image:title>Sketchbook 寫生本</image:title></image:image>
 </url>
 <url><loc>https://chichenhuang.com/works/the-book-of-earth/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
-<image:image><image:loc>https://chichenhuang.com/img/earth1.jpg</image:loc><image:title>The Book of Earth 大地之書</image:title></image:image>
-<image:image><image:loc>https://chichenhuang.com/img/earth2.jpg</image:loc><image:title>The Book of Earth 大地之書</image:title></image:image>
-<image:image><image:loc>https://chichenhuang.com/img/earth3.jpg</image:loc><image:title>The Book of Earth 大地之書</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/earth1.jpg</image:loc><image:title>The Book of the Earth 大地之書</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/earth2.jpg</image:loc><image:title>The Book of the Earth 大地之書</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/earth3.jpg</image:loc><image:title>The Book of the Earth 大地之書</image:title></image:image>
 </url>
 <url><loc>https://chichenhuang.com/works/animal-guide/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
-<image:image><image:loc>https://chichenhuang.com/img/ag-cover.jpg</image:loc><image:title>Animal Guide 動物圖鑑</image:title></image:image>
-<image:image><image:loc>https://chichenhuang.com/img/ag-photo.jpg</image:loc><image:title>Animal Guide 動物圖鑑</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/ag-cover.jpg</image:loc><image:title>Animal Encyclopedia 動物圖鑑</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/ag-photo.jpg</image:loc><image:title>Animal Encyclopedia 動物圖鑑</image:title></image:image>
+</url>
+<url><loc>https://chichenhuang.com/writing/douleur-exquise-sophie-calle/</loc><lastmod>2027-01-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+<image:image><image:loc>https://chichenhuang.com/img/douleur1.jpg</image:loc><image:title>蘇菲・卡爾《極度疼痛》，局部</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/douleur2.jpg</image:loc><image:title>蘇菲・卡爾《極度疼痛》，局部</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/douleur3.jpg</image:loc><image:title>蘇菲・卡爾《極度疼痛》，局部</image:title></image:image>
+<image:image><image:loc>https://chichenhuang.com/img/douleur4.jpg</image:loc><image:title>蘇菲・卡爾《極度疼痛》，局部</image:title></image:image>
 </url>
 <url><loc>https://chichenhuang.com/writing/landscape-and-us-wang-ya-hui-traveler/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
 <image:image><image:loc>https://chichenhuang.com/img/ya-hui-wang-traveler.jpg</image:loc><image:title>王雅慧《二十億光年的孤獨》，2009</image:title></image:image>

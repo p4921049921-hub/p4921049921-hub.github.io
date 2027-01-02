@@ -86,6 +86,8 @@ addEventListener("keydown",e=>{if(!FB||!document.body.contains(FB.el))return;if(
 const zs=t=>t.replace(/([\u3400-\u9fff]+)/g,'<span class="zhs">$1</span>');
 const zt=w=>zhOf[w.title]?`<span class="zt">《${zhOf[w.title]}》</span>`:"";
 const altOf=w=>`${w.title}${zhOf[w.title]?" "+zhOf[w.title]:""}, ${w.info||""}, by Chi-Chen Huang 黃琦蓁`;
+const capOf=(w,k)=>w.caps&&w.caps[k]!==undefined?w.caps[k]:w.full;
+const cp=t=>`<p class="cap">${t}</p>`;
 const label=w=>w.title+zt(w)+(w.info?", "+w.info:"");
 const isYr=v=>/^\d{4}$/.test(v||"");
 const years=list=>[...new Set(list.filter(Boolean))].sort().reverse();
@@ -122,36 +124,36 @@ function workHtml(w){
  const big=(k,first)=>pic(w.imgs[k],{alt,sizes:SZ.work,eager:first});
  if(w.book){
   // flipbook is mounted by script; the photo below the text is a normal image
-  return h1+`<div class="fb" id="fb"></div><p class="cap">${label(w)}${w.med?`, ${w.med}`:""}</p><article class="about-work mix"><div lang="en">${para(w.en)}</div></article>${w.photo?`<div class="stack ph">${pic(w.photo,{alt,sizes:SZ.ph})}</div><p class="cap">${label(w)}${w.med?`, ${w.med}`:""}${w.size?`, ${w.size}`:""}</p>`:""}`+pager}
+  return h1+`<div class="fb" id="fb"></div>${cp(w.full)}<article class="about-work mix"><div lang="en">${para(w.en)}</div></article>${w.photo?`<div class="stack ph">${pic(w.photo,{alt,sizes:SZ.ph})}</div>${cp(w.full)}`:""}`+pager}
  if(w.slide){
   const t4=w.imgs.length===4;
-  return h1+`<div class="thumbs${t4?" t4":""}">${w.imgs.map((x,k)=>pic(x,{alt,sizes:t4?SZ.t4:SZ.t3,eager:k<2})).join("")}</div><p class="cap">${label(w)}${w.med?`, ${w.med}${w.size?", "+w.size:""}`:""}</p><article class="about-work"><div lang="en">${para(w.en)}</div></article>`+pager}
+  return h1+`<div class="thumbs${t4?" t4":""}">${w.imgs.map((x,k)=>pic(x,{alt,sizes:t4?SZ.t4:SZ.t3,eager:k<2})).join("")}</div>${cp(w.full)}<article class="about-work"><div lang="en">${para(w.en)}</div></article>`+pager}
  if(w.ed){
   // editorial layout (22 Belongings): wide view + caption once + text, close-up, side-by-side details, closing wide view; photos open in a lightbox
-  const A=k=>`${alt} — ${w.details[k]}`;let h=h1;
+  const Z=w.zoom?"zoom":"",A=k=>w.details?`${alt} — ${w.details[k]}`:alt;let h=h1;
   w.ed.forEach((b,n)=>{
-   h+=b.pair?`<div class="edpair">${b.i.map(k=>pic(w.imgs[k],{alt:A(k),sizes:SZ.edhalf,cls:"zoom"})).join("")}</div>`:`<div class="edone">${pic(w.imgs[b.i[0]],{alt:A(b.i[0]),sizes:SZ.work,eager:n===0,cls:"zoom"})}</div>`;
-   if(b.cap)h+=`<p class="cap">${label(w)}${w.med?`, ${w.med}${w.size?", "+w.size:""}`:""}</p>`;
+   h+=b.pair?`<div class="edpair">${b.i.map(k=>pic(w.imgs[k],{alt:A(k),sizes:SZ.edhalf,cls:Z})).join("")}</div>`:`<div class="edone">${pic(w.imgs[b.i[0]],{alt:A(b.i[0]),sizes:SZ.work,eager:n===0,cls:Z})}</div>`;
+   if(b.cap)h+=cp(b.cap===true?w.full:b.cap);
    if(b.p)h+=`<article class="about-work"><div lang="en">${b.p.map(k=>`<p>${w.en[k]}</p>`).join("")}</div></article>`});
-  return `<div class="ed">${h}</div>`+pager}
+  return `<div class="ed${w.tight?" tight":""}">${h}</div>`+(w.tight?`<article class="about-work"><div lang="en">${para(w.en)}</div></article>`:"")+pager}
  if(w.blocks){
   let h=h1,first=true;
   w.blocks.forEach(b=>{
-   h+=b.i.map(k=>{const f=first;first=false;return `<div class="stack">${big(k,f)}</div><p class="cap">${label(w)}${w.ws&&k>=w.ws?", Making workshop":w.med?`, ${w.med}${(w.sizes&&k in w.sizes?w.sizes[k]:w.size)?", "+(w.sizes&&k in w.sizes?w.sizes[k]:w.size):""}`:""}</p>`}).join("");
+   h+=b.i.map(k=>{const f=first;first=false;return `<div class="stack">${big(k,f)}</div>${cp(capOf(w,k))}`}).join("");
    if(b.p.length)h+=`<article class="about-work mix"><div lang="en">${b.p.map(k=>`<p>${w.en[k]}</p>`).join("")}</div></article>`;
-   if(b.g)h+=`<div class="thumbs t4">${b.g.map(k=>pic(w.imgs[k],{alt,sizes:SZ.t4})).join("")}</div><p class="cap">${label(w)}, Making workshop</p>`});
+   if(b.g)h+=`<div class="thumbs t4">${b.g.map(k=>pic(w.imgs[k],{alt,sizes:SZ.t4})).join("")}</div>${cp(w.gcap)}`});
   if(w.ack)h+=`<article class="about-work ack"><div lang="en"><h3>${w.ack.h}</h3><p>${w.ack.t}</p></div></article>`;
   return h+pager}
  if(w.mix){
   const cuts=w.mix;let h=h1,first=true;
-  const vid=()=>`<div class="stack vb"><video src="/${w.vid}" poster="/${w.poster}" width="${IM[w.poster][0]}" height="${IM[w.poster][1]}" controls playsinline preload="none"></video></div><p class="cap">${label(w)}${w.med?`, ${w.med}, ${w.size}`:""}</p>`;
+  const vid=()=>`<div class="stack vb"><video src="/${w.vid}" poster="/${w.poster}" width="${IM[w.poster][0]}" height="${IM[w.poster][1]}" controls playsinline preload="none"></video></div>${cp(w.vcap)}`;
   cuts.forEach((c,j)=>{const end=cuts[j+1]??w.en.length;
-   if(!(w.endImg&&j===cuts.length-1)){const f=first;first=false;h+=`<div class="stack">${big(j,f)}</div><p class="cap">${label(w)}${w.med?`, ${w.med}, ${w.size}`:""}</p>`}
+   if(!(w.endImg&&j===cuts.length-1)){const f=first;first=false;h+=`<div class="stack">${big(j,f)}</div>${cp(capOf(w,j))}`}
    h+=`<article class="about-work mix"><div lang="en">${para(w.en.slice(c,end))}</div></article>`;
    if(end===w.vidAt&&w.vid)h+=vid()});
-  if(w.endImg)h+=`<div class="stack">${big(w.imgs.length-1,false)}</div><p class="cap">${label(w)}${w.med?`, ${w.med}, ${w.size}`:""}</p>`;
+  if(w.endImg)h+=`<div class="stack">${big(w.imgs.length-1,false)}</div>${cp(capOf(w,w.imgs.length-1))}`;
   return h+pager}
- return h1+`<div class="stack">${w.imgs.map((x,k)=>big(k,k===0)).join("")}</div><p class="cap">${label(w)}${w.med?`, ${w.med}, ${w.size}`:""}</p>${w.en?`<article class="about-work"><div lang="en">${para(w.en)}</div></article>`:""}`+pager;
+ return h1+`<div class="stack">${w.imgs.map((x,k)=>big(k,k===0)).join("")}</div>${cp(w.full)}${w.en?`<article class="about-work"><div lang="en">${para(w.en)}</div></article>`:""}`+pager;
 }
 
 /* ---------- Text page (Writing) ---------- */
